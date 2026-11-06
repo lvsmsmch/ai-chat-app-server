@@ -3,70 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>q7apps — Android apps by Andrii Maltsev</title>
-<meta name="description" content="Small Android apps built and run by one developer: AI character chat, guitar chords, Hearthstone decks.">
+<title>q7apps — focused apps for Android</title>
+<meta name="description" content="q7apps makes focused Android apps: Luma, for stories with AI characters, and Fret, chords and lyrics for guitar. Both are out now on Google Play.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="wrap">
-<nav>
-  <a href="/" aria-current="page">Apps</a>
-  <a href="#about">About</a>
-  <a href="#contact">Contact</a>
-  <a href="/imprint/">Imprint</a>
-</nav>
 
-<div class="hero">
-  <h1>q7apps</h1>
-  <p>Android apps built and run by one person — design, client, server and everything in between.</p>
-</div>
-
-<h2>Apps</h2>
-
-<div class="app">
-  <div class="app-head">
-    <h3>Luma — Ai Chat</h3>
-    <span class="tag">Coming soon</span>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">q7</span>q7apps</a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-sm" href="#apps">Apps</a>
+      <a class="hide-sm" href="#contact">Contact</a>
+      <a class="pill small" href="#apps">Get the apps</a>
+    </nav>
   </div>
-  <p>Chat with AI characters: thousands made by other people, or your own. Every reply is generated on the spot, so no two conversations are alike. Create a character in a few minutes, publish it, and see how many people talk to it.</p>
-  <div class="app-links">
-    <a href="https://lumachat.q7apps.online/">Website</a>
-    <a href="https://lumachat.q7apps.online/privacy/">Privacy</a>
-    <a href="https://lumachat.q7apps.online/terms/">Terms</a>
-  </div>
-</div>
+</header>
 
-<div class="app">
-  <div class="app-head">
-    <h3>Fret</h3>
-    <span class="tag">Coming soon</span>
-  </div>
-  <p>Chords and lyrics for guitar, laid out so you can actually play along: clean chord sheets, search by song or artist, and your own versions of the songs you know differently.</p>
-  <div class="app-links">
-    <span class="muted">Website coming shortly</span>
-  </div>
-</div>
+<main>
+  <section class="hero">
+    <a class="badge" href="#apps"><span class="dot" aria-hidden="true"></span>Luma and Fret are out now on Google Play<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <h1>Apps worth<br>keeping.</h1>
+    <p class="lead">Focused Android apps, made with care. Luma, for stories with AI characters. Fret, for playing the songs you love.</p>
+    <div class="cta">
+      <a class="pill" href="#apps">Explore the apps</a>
+      <a class="pill ghost" href="#contact">Get in touch</a>
+    </div>
+  </section>
 
-<div class="app">
-  <div class="app-head">
-    <h3>Decks for HS</h3>
-    <span class="tag live">On Google Play</span>
+  <section class="apps" id="apps" aria-label="Apps">
+    <article class="app">
+      <div class="app-top">
+        <img class="app-icon" src="/img/luma.png" alt="" width="64" height="64">
+        <div>
+          <h2>Luma</h2>
+          <p class="app-kind">AI character chat</p>
+        </div>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Live</span>
+      </div>
+      <p class="app-text">Meet hundreds of AI characters or create your own. Every reply is written in the moment, so no two stories turn out alike — alone with one character or with a whole group.</p>
+      <div class="app-actions">
+        <a class="pill" href="https://play.google.com/store/apps/details?id=com.lvsmsmch.aichat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.9v16.2a1 1 0 0 0 1.53.85l13-8.1a1 1 0 0 0 0-1.7l-13-8.1A1 1 0 0 0 6 3.9Z"/></svg>Google Play</a>
+        <a class="pill ghost" href="https://lumachat.q7apps.online/">Website</a>
+      </div>
+      <div class="app-shot"><img src="/img/luma-screen.jpg" alt="Luma: the Discover screen with today's spotlight and trending characters" loading="lazy" width="600" height="1334"></div>
+    </article>
+
+    <article class="app">
+      <div class="app-top">
+        <img class="app-icon" src="/img/fret.png" alt="" width="64" height="64">
+        <div>
+          <h2>Fret</h2>
+          <p class="app-kind">Guitar chords &amp; lyrics</p>
+        </div>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Live</span>
+      </div>
+      <p class="app-text">Chords and lyrics laid out so you can actually play along: chords above the words, a diagram for every chord, transpose in a tap and a scroll that keeps your pace.</p>
+      <div class="app-actions">
+        <a class="pill" href="https://play.google.com/store/apps/details?id=com.lvsmsmch.fret"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.9v16.2a1 1 0 0 0 1.53.85l13-8.1a1 1 0 0 0 0-1.7l-13-8.1A1 1 0 0 0 6 3.9Z"/></svg>Google Play</a>
+        <a class="pill ghost" href="https://fret.q7apps.online/">Website</a>
+      </div>
+      <div class="app-shot"><img src="/img/fret-screen.jpg" alt="Fret: the home screen with the spotlight and songs for you" loading="lazy" width="600" height="1334"></div>
+    </article>
+  </section>
+
+  <section class="values" aria-label="How we work">
+    <div class="value">
+      <span class="num">01</span>
+      <h3>Focused</h3>
+      <p>Each app does one job, and does it properly. No feeds bolted on, no features added for a checklist.</p>
+    </div>
+    <div class="value">
+      <span class="num">02</span>
+      <h3>Private</h3>
+      <p>Nothing collected just because it could be. This site sets no cookies and runs no trackers.</p>
+    </div>
+    <div class="value">
+      <span class="num">03</span>
+      <h3>Made end to end</h3>
+      <p>Design, apps and servers are built and run in-house, so problems get fixed where they start.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Get in touch</h2>
+    <p>Questions, bug reports, ideas — write to us. If it is about one of the apps, say which one.</p>
+    <a class="pill" href="mailto:iamajavagod@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>iamajavagod@gmail.com</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 q7apps</span>
+    <nav aria-label="Footer">
+      <a href="https://lumachat.q7apps.online/">Luma</a>
+      <a href="https://fret.q7apps.online/">Fret</a>
+      <a href="/imprint/">Imprint</a>
+    </nav>
   </div>
-  <p>Hearthstone deck lists with card details, filters by class and format, and offline access to the decks you save.</p>
-  <div class="app-links">
-    <a href="https://play.google.com/store/apps/details?id=com.cyberquick.hearthstonedecks">Google Play</a>
-  </div>
-</div>
+</footer>
 
-<h2 id="about">About</h2>
-<p>I am Andrii Maltsev, an Android developer based in Germany. I build the whole thing myself: interface in Kotlin and Compose Multiplatform, backend in Kotlin with Ktor and PostgreSQL, running on my own server.</p>
-<p>The apps here are the ones I keep working on. They are small on purpose — a single clear job each, no accounts you do not need, no data collected for the sake of it.</p>
-
-<h2 id="contact">Contact</h2>
-<p>Questions, bug reports, ideas: <a href="mailto:iamajavagod@gmail.com">iamajavagod@gmail.com</a>. If it is about a specific app, mention which one.</p>
-
-<hr>
-<footer>q7apps · Lvsmsmch, Andrii Maltsev · <a href="/imprint/">Imprint</a></footer>
-</div>
 </body>
 </html>
