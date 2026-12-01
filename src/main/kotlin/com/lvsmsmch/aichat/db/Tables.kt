@@ -729,8 +729,24 @@ object Tables {
     }
 
     /** Все таблицы — для создания схемы и для сверки после переливки. */
+    /** User identity is assigned from the verified session, never from a payload. */
+    object AnalyticsEvents : Table("analytics_events") {
+        val userId = text("user_id").references(Users.id, onDelete = org.jetbrains.exposed.sql.ReferenceOption.CASCADE)
+        val eventId = varchar("event_id", 80)
+        val name = varchar("name", 64)
+        val occurredAt = text("occurred_at")
+        val receivedAt = text("received_at")
+        val sessionId = varchar("session_id", 80)
+        val screen = varchar("screen", 100)
+        val sourceScreen = varchar("source", 100)
+        val properties = text("properties")
+        val isTest = bool("is_test")
+        override val primaryKey = PrimaryKey(userId, eventId)
+        init { index(false, isTest, userId); index(false, receivedAt); index(false, userId, occurredAt); index(false, name, occurredAt) }
+    }
+
     val all: List<Table> = listOf(
-        Users, AuthCodes, AuthLockouts, Characters, Chats, Messages, Sessions,
+        Users, AnalyticsEvents, AuthCodes, AuthLockouts, Characters, Chats, Messages, Sessions,
         Comments, CommentLikes, Reviews, ReviewLikes, CharacterLikes,
         Follows, UserBlocks, Reports, Feedbacks, SearchSuggestions, UserNotifications,
         CharacterActivityLogs, UserRecommendationsCache,

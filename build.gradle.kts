@@ -68,6 +68,7 @@ dependencies {
 
     testImplementation("org.jetbrains.kotlin:kotlin-test:2.0.20")
     testImplementation("org.junit.jupiter:junit-jupiter:5.9.1")
+    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.9.1")
     testImplementation("io.mockk:mockk:1.13.7")
 
 }
@@ -94,3 +95,5 @@ configurations.all {
         force("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.8.0")
     }
 }
+
+ tasks.test { useJUnitPlatform() }

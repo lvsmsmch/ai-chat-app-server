@@ -1,5 +1,6 @@
 package com.lvsmsmch.aichat
 
+import com.lvsmsmch.aichat.analytics.configureProductAnalytics
 import org.koin.ktor.ext.inject
 import org.koin.ktor.plugin.Koin
 import org.koin.logger.SLF4JLogger
@@ -127,6 +128,7 @@ fun Application.module() {
             .onFailure { logger.warn("Cover backfill failed: ${it.message}") }
     }
 
+    configureProductAnalytics()
     configureRouting()
 
     environment.monitor.subscribe(ApplicationStopping) {

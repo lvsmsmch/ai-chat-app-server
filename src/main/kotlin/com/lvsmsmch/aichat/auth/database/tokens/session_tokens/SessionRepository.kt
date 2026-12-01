@@ -32,6 +32,9 @@ data class SessionDbo(
 
 class SessionRepository : TokenRepository<SessionDbo> {
 
+    override suspend fun verifyToken(call: io.ktor.server.application.ApplicationCall): SessionDbo =
+        super.verifyToken(call).also { call.attributes.put(com.lvsmsmch.aichat.analytics.AnalyticsUser, it.userId) }
+
     companion object {
         /**
          * Год. Раньше стояло 100 000 дней — то есть сессия была вечной, и в

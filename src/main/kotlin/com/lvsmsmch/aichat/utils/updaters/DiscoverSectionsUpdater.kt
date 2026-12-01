@@ -43,10 +43,18 @@ fun configureDiscoverSectionsUpdater(
             try {
                 logger.info("Discover sections: rebuild started")
                 val all = characterRepository.getAllPublicCharacters()
-                val trendingPool = all.sortedByDescending { it.trendingScore }
-                val popularPool = all.sortedByDescending { it.totalChats }
+                val scores = balancedCharacterPopularity()
+                val day = java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString()
+                val popularPool = all.sortedByDescending { character ->
+                    val prior = com.lvsmsmch.aichat.analytics.BalancedPopularity.prior("$day:${character.id}")
+                    prior + 0.15 * (scores[character.id] ?: 0.0)
+                }
+                val trendingPool = all.sortedByDescending { character ->
+                    val prior = com.lvsmsmch.aichat.analytics.BalancedPopularity.prior("trend:$day:${character.id}")
+                    prior + 0.15 * (scores[character.id] ?: 0.0)
+                }
                 val mixedPool = interleave(trendingPool, popularPool)
-                val byCategory = all.groupBy { it.category }
+                val byCategory = popularPool.groupBy { it.category }
 
                 // personalized = есть настоящие рекомендации; иначе секцию For you
                 // не отдаём вовсе — она появится, когда наберётся история чатов
@@ -173,10 +181,7 @@ private fun buildAllScreen(
         val pool = byCategory[category.code].orEmpty()
         if (pool.size < MIN_CATEGORY_CHARACTERS) return@forEach
         val ids = pick(
-            pool.sortedWith(
-                compareByDescending<CharacterDbo> { it.trendingScore }
-                    .thenByDescending { it.totalChats }
-            )
+            pool
         )
         if (ids.isNotEmpty()) sections += DiscoverSectionDbo(ALL_PREFIX + category.code, ids)
     }
@@ -191,4 +196,26 @@ private fun interleave(a: List<CharacterDbo>, b: List<CharacterDbo>): List<Chara
         b.getOrNull(i)?.let { if (seen.add(it.id)) out.add(it) }
     }
     return out
+}
+
+/** User-authored messages only; one vote budget per person across all characters. */
+private suspend fun balancedCharacterPopularity(): Map<String, Double> = com.lvsmsmch.aichat.db.Db.dbQuery {
+    val conn = org.jetbrains.exposed.sql.transactions.TransactionManager.current().connection.connection as java.sql.Connection
+    val signals = conn.prepareStatement("""
+        SELECT c.user_id, ch.character_id, least(count(*),3) weight
+        FROM chats c JOIN messages m ON m.chat_id=c.id AND m.is_sent_by_user
+        CROSS JOIN LATERAL jsonb_array_elements_text(c.character_ids::jsonb) ch(character_id)
+        JOIN users u ON u.id=c.user_id
+        WHERE m.created_at>=? AND lower(u.username) NOT IN ('alex_writes','nyra','lvsmsmch')
+        AND NOT EXISTS(SELECT 1 FROM analytics_events ae WHERE ae.user_id=u.id AND ae.is_test)
+        AND EXISTS(SELECT 1 FROM sessions se WHERE se.user_id=u.id)
+        AND NOT EXISTS(SELECT 1 FROM sessions se WHERE se.user_id=u.id AND se.ip_address ~ '^(66\.249\.|74\.125\.|64\.233\.)')
+        GROUP BY 1,2
+    """.trimIndent()).use { statement ->
+        statement.setString(1, java.time.Instant.now().minusSeconds(30 * 86400L).toString())
+        statement.executeQuery().use { rs -> buildList {
+            while (rs.next()) add(com.lvsmsmch.aichat.analytics.BalancedPopularity.Signal(rs.getString(1),rs.getString(2),rs.getDouble(3)))
+        } }
+    }
+    com.lvsmsmch.aichat.analytics.BalancedPopularity.scores(signals)
 }

@@ -101,6 +101,7 @@ fun Route.configureMessageRouting(
 
             val limits = userRepository.getLimits(userId)
             if (limits.limitUntil != null) {
+                com.lvsmsmch.aichat.analytics.ProductAnalytics.record(call, "quota_reached", mapOf("reason" to "message_limit"))
                 val chatSyncResponse = generateChatSyncResponse(
                     chat = chat,
                     chatSyncRequest = request.chatSyncRequest,
@@ -215,6 +216,7 @@ fun Route.configureMessageRouting(
 
             val limits = userRepository.getLimits(userId)
             if (limits.limitUntil != null) {
+                com.lvsmsmch.aichat.analytics.ProductAnalytics.record(call, "quota_reached", mapOf("reason" to "message_limit"))
                 return@post call.respondSuccess(
                     SendMessageResponse(
                         isSuccess = false,

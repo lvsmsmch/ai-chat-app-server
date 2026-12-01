@@ -28,6 +28,7 @@ import com.lvsmsmch.aichat.comment.network.configureCommentRouting
 import com.lvsmsmch.aichat.user.database.FollowRepository
 import com.lvsmsmch.aichat.user.database.UserRepository
 import com.lvsmsmch.aichat.user.network.configureUserRouting
+import com.lvsmsmch.aichat.analytics.productAnalyticsRoutes
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.plugins.ratelimit.*
@@ -78,6 +79,7 @@ fun Application.configureRouting() {
     val chatService: com.lvsmsmch.aichat.chat.ChatService by inject()
 
     routing {
+        productAnalyticsRoutes(sessionRepository)
         get("/test") {
             logger.info("\"test\" called!")
             call.respond(HttpStatusCode.OK, "Test successful")

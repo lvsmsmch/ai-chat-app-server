@@ -299,12 +299,12 @@ fun Route.configureCharacterRouting(
                 cursorPosition = cursor
             )
 
-            call.respondSuccess(
-                data = result.toDto(
-                    mapper, mapper.languageOf(currentUserId), likerId = currentUserId,
-                    blockedAuthorIds = userBlockRepository.getBlockedIds(currentUserId),
-                )
+            val response = result.toDto(
+                mapper, mapper.languageOf(currentUserId), likerId = currentUserId,
+                blockedAuthorIds = userBlockRepository.getBlockedIds(currentUserId),
             )
+            call.attributes.put(com.lvsmsmch.aichat.analytics.AnalyticsResults, response.items.size)
+            call.respondSuccess(data = response)
         }
 
         /**
