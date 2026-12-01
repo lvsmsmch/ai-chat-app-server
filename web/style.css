@@ -3,12 +3,12 @@
    #FF5A36, плакатный Big Shoulders Display в заголовках, Hanken Grotesk в
    тексте (свои файлы, без запросов к Google). Главная кнопка — тёплая белая
    капсула, второстепенная — капсула с тонкой рамкой. Только тёмная тема. */
-@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken_semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Big Shoulders"; src: url("/fonts/bigshoulders_extrabold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Big Shoulders"; src: url("/fonts/bigshoulders_black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken_regular.ttf?v=45dff0f1ee62") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken_medium.ttf?v=77b35a20c439") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken_semibold.ttf?v=b18d60771fe9") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken_bold.ttf?v=58135b9c5597") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Big Shoulders"; src: url("/fonts/bigshoulders_extrabold.ttf?v=cdf6d3691586") format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Big Shoulders"; src: url("/fonts/bigshoulders_black.ttf?v=02e9784ce76c") format("truetype"); font-weight: 900; font-display: swap; }
 
 :root {
   color-scheme: dark;
@@ -22,6 +22,10 @@
   --outline: rgba(243, 238, 229, 0.32);
   --line: rgba(243, 238, 229, 0.10);
   --accent: #FF5A36;
+  --pink: #FF2E7E;
+  --violet: #8F6BFF;
+  --mint: #3DDC97;
+  --fire: linear-gradient(110deg, #FF5A36, #FF2E7E);
   --on-ink: #0B0A09;
   --gutter: 24px;
   --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -51,7 +55,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .brand::after {
   content: ""; width: 7px; height: 7px; margin-bottom: 2px; border-radius: 50%;
-  background: var(--accent);
+  background: var(--mint);
 }
 
 /* ---- Кнопки: тёплая белая капсула и капсула с рамкой ---- */
@@ -64,8 +68,8 @@ img { display: block; max-width: 100%; height: auto; }
 .btn svg { width: 19px; height: 19px; flex: none; }
 .btn:active { transform: scale(0.97); }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.btn.liquid, .button { background: var(--text); color: var(--on-ink); }
-.btn.liquid:hover, .button:hover { background: #FFFFFF; }
+.btn.liquid, .button { background: var(--fire); color: #FFFFFF; box-shadow: 0 7px 28px rgba(255,46,126,.18); }
+.btn.liquid:hover, .button:hover { filter: brightness(1.1); box-shadow: 0 9px 36px rgba(255,46,126,.3); }
 .btn.glass, .button.dark {
   background: transparent; color: var(--text);
   border: 1px solid var(--outline);
@@ -100,19 +104,19 @@ img { display: block; max-width: 100%; height: auto; }
   display: inline-flex; align-items: center; gap: 10px;
   padding: 7px 16px 7px 12px; border-radius: 999px;
   border: 1px solid var(--edge); background: var(--surface);
-  color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--text); font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; text-decoration: none;
 }
-.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: none; }
 .hero h1 {
   margin: 24px 0 22px;
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
   font-size: clamp(64px, 9.5vw, 128px); line-height: 0.86; letter-spacing: 0.005em;
 }
-.hero h1 em { font-style: normal; color: var(--accent); }
+.hero h1 em { font-style: normal; color: var(--pink); background: var(--fire); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .hero .lead { max-width: 500px; margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.fine { margin: 18px 0 0; font-size: 13px; color: var(--soft); }
+.fine { margin: 18px 0 0; font-size: 14px; color: var(--soft); }
 
 /* Три телефона веером: в центре главная, по бокам чат и персонаж */
 .phones { position: relative; height: 640px; isolation: isolate; }
@@ -130,7 +134,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ---- Разделы лендинга ---- */
 .section { max-width: 1160px; margin: 0 auto; padding: 104px var(--gutter) 0; }
 .kicker {
-  margin: 0 0 14px; font-size: 12px; line-height: 1.2; font-weight: 700;
+  margin: 0 0 14px; font-size: 14px; line-height: 1.2; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
 }
 .section h2, .plus h2 {
@@ -149,7 +153,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .ico svg { width: 22px; height: 22px; }
 .feature h3 { margin: 22px 0 8px; font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
-.feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.feature p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
 
 /* Лента экранов: листается вбок */
 .strip {
@@ -244,7 +248,7 @@ strong { color: var(--text); font-weight: 700; }
 .wrap ul, .wrap ol { padding-left: 22px; }
 .wrap li { margin: 7px 0; }
 .wrap li::marker { color: var(--accent); }
-code { font-size: 13px; background: var(--raised); padding: 2px 7px; border-radius: 7px; color: var(--text); }
+code { font-size: 14px; background: var(--raised); padding: 2px 7px; border-radius: 7px; color: var(--text); }
 .card { margin: 28px 0; padding: 20px 24px; border-radius: 20px; }
 .card p:first-child { margin-top: 0; }
 .card p:last-child { margin-bottom: 0; }
@@ -291,3 +295,24 @@ footer a { color: var(--muted); }
 
 /* Телефоны веером не дают странице уехать вбок на узком экране */
 main { overflow-x: clip; }
+
+/* Vivid accents follow the app: fire CTAs, mint highlights and violet creative tools. */
+.phones::before { content:""; position:absolute; inset:6% -12% 2%; z-index:-1; pointer-events:none;
+ background:radial-gradient(ellipse at 75% 30%,rgba(255,46,126,.2),transparent 58%),radial-gradient(ellipse at 20% 75%,rgba(61,220,151,.15),transparent 58%); filter:blur(20px); }
+.phones .main { transform:translateX(-50%) rotate(-2deg); }
+.phones .left { transform:rotate(-9deg); }
+.phones .right { transform:rotate(8deg); }
+.phone { border-color:#211E22; box-shadow:0 0 0 1px rgba(243,238,229,.16),0 28px 70px #0009; }
+.feature:nth-child(3n+2) .ico { color:var(--violet); background:rgba(143,107,255,.1); }
+.feature:nth-child(3n) .ico { color:var(--mint); background:rgba(61,220,151,.08); }
+.feature:first-child .ico, .feature:nth-child(4) .ico { color:var(--pink); background:rgba(255,46,126,.08); }
+.feature { border-radius:18px; }
+.plus { background:radial-gradient(ellipse at 100% 0,rgba(143,107,255,.18),transparent 65%),var(--surface); }
+.plus h2 em { background:var(--fire); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.perks svg { background:var(--mint); }
+.gallery-note { color:var(--muted); margin:-20px 0 30px; font-size:16px; }
+.strip { scrollbar-width:thin; scrollbar-color:var(--pink) var(--surface); }
+.strip::-webkit-scrollbar { display:block; height:5px; }
+.strip::-webkit-scrollbar-thumb { background:var(--pink); border-radius:99px; }
+.strip:focus-visible { outline:2px solid var(--mint); outline-offset:-4px; }
+@media (max-width:380px) { .hero h1 { font-size:58px; } .head-in .btn { padding:0 12px; } }
