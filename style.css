@@ -204,3 +204,10 @@ h1 {
 
 /* Телефоны веером и свечения не дают странице уехать вбок на узком экране */
 main { overflow-x: clip; }
+
+/* Upcoming games keep the directory's monochrome presentation. */
+.game-card .app-top { flex-wrap: wrap; }
+.game-card .status { font-size: .875rem; letter-spacing: 0; text-transform: none; }
+.game-card .app-shot { margin-top: 32px; }
+.foot nav { flex-wrap: wrap; }
+@media (max-width: 560px) { .game-card .app-text { font-size: 1rem; } }
