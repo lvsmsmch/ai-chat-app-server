@@ -55,7 +55,9 @@ The five marks are website graphics, not replacements for Android launcher icons
 The ten WebP screenshots in `img/games/` were captured on 2 December 2026 from
 the renamed macOS Defold development builds at arcade-games commit `3c03dba`.
 The desktop title bar was cropped; gameplay content was not composited or
-repainted. Some preview states use sample local scores. These are not Android
+repainted. All published screenshots must use English. The Jovibop gameplay
+capture explicitly selects English before holding the gameplay scene; the
+language-switching regression scenario otherwise changes it to Russian. Some preview states use sample local scores. These are not Android
 hardware screenshots. The original captures remain outside this repository in
 `/tmp/arcade-website-captures/` for the current editing session.
 
