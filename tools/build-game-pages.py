@@ -1,4 +1,4 @@
-"""Regenerate the five static product pages and their legal documents."""
+"""Regenerate the static product pages and their legal documents."""
 from pathlib import Path
 from html import escape
 import json
@@ -48,7 +48,7 @@ def home(game):
     features = ''.join('<article><h3>' + escape(title) + '</h3><p>' + escape(body) + '</p></article>' for title, body in game['features'])
     steps = ''.join('<li>' + escape(text) + '</li>' for text in game['steps'])
     screens = ''.join('<figure><a href="/img/games/' + slug + '-' + scene + '.webp" aria-label="View ' + name + ' ' + label.lower() + ' screenshot full size"><img src="/img/games/' + slug + '-' + scene + '.webp" alt="' + name + ': ' + alt + '" width="780" height="1628" loading="lazy"></a><figcaption>' + label + '</figcaption></figure>'
-                      for scene, label, alt in [('home', 'Main menu', 'main menu with the current game artwork'), ('game', 'In the game', 'gameplay interface from the development build')])
+                      for scene, label, alt in game.get('screens', [('home', 'Main menu', 'main menu with the current game artwork'), ('game', 'In the game', 'gameplay interface from the development build')]))
     return shell(game, 'Home', '''<main>
 <section class="game-hero"><div class="game-intro">
 <p class="eyebrow">''' + escape(game['kind']) + '''</p>
@@ -75,7 +75,7 @@ def operator():
 
 def privacy(game):
     name, slug = game['name'], game['slug']
-    body = '''<main class="doc game-document"><h1>Privacy Policy</h1><p class="meta">''' + name + ' &middot; Last updated: ' + DATE + '''</p>
+    body = '''<main class="doc game-document"><h1>Privacy Policy</h1><p class="meta">''' + name + ' &middot; Last updated: ' + game.get('date', DATE) + '''</p>
 <p>This policy covers ''' + name + ' (Android package <code>' + game['package'] + '</code>) and its product pages at <code>q7apps.online/' + slug + '''/</code>. It describes the current offline game. The other q7apps products have their own policies.</p>
 ''' + operator() + '''
 <h2>1. Playing the game</h2>
@@ -107,7 +107,7 @@ def privacy(game):
 
 def terms(game):
     name, slug = game['name'], game['slug']
-    return shell(game, 'Terms of Service', '''<main class="doc game-document"><h1>Terms of Service</h1><p class="meta">''' + name + ' &middot; Last updated: ' + DATE + '''</p>
+    return shell(game, 'Terms of Service', '''<main class="doc game-document"><h1>Terms of Service</h1><p class="meta">''' + name + ' &middot; Last updated: ' + game.get('date', DATE) + '''</p>
 <p>These terms describe your use of ''' + name + ' (Android package <code>' + game['package'] + '''</code>), an offline game provided by q7apps. They apply to the current game, not to the separate Lunivo or Fret services.</p>
 ''' + operator() + '''
 <h2>1. Using the game</h2>
@@ -140,9 +140,18 @@ MARKS = {
     'tower': '<rect x="21" y="83" width="86" height="16" rx="4" fill="#69B7CF"/><rect x="26" y="61" width="76" height="16" rx="4" fill="#B49BE2"/><rect x="32" y="39" width="64" height="16" rx="4" fill="#EE9DB7"/><rect x="40" y="17" width="54" height="16" rx="4" fill="#FFB398"/>',
     'dots': ''.join('<circle cx="'+str(x)+'" cy="'+str(y)+'" r="16" fill="'+('#C6F19D' if x==89 and y==89 else '#8A73BF')+'"/>' for x,y in [(39,39),(89,39),(39,89),(89,89)])
 }
+
+MARKS.update({
+ 'pads': ''.join('<rect x="'+str(24+x*23)+'" y="'+str(24+y*23)+'" width="19" height="19" rx="4" fill="'+('#E8FA76'if(x+y)%3==0 else'#798E97')+'"/>'for y in range(4)for x in range(4)),
+ 'ten':'<rect x="20" y="28" width="88" height="76" rx="17" fill="#FFF2CF"/><text x="64" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-size="50" font-weight="800" fill="#B54524">10</text>',
+ 'gradient':'<path d="m64 13 51 51-51 51L13 64Z" fill="#DBA7CF"/><path d="M64 13v102L13 64Z" fill="#76CDE1"/><path d="m13 64 51 51V64Z" fill="#7AA578"/>',
+ 'dispatch':'<path d="M25 25v77M49 25v28M100 25v77M49 101h28" stroke="#A2BFAE" stroke-width="15" stroke-linecap="round"/><rect x="44" y="62" width="47" height="22" rx="4" fill="#F77066"/><path d="m74 68 6 5-6 5" fill="none" stroke="#FFF" stroke-width="3"/>',
+ 'trace':'<path d="m26 82 35-56 43 26-21 52-57-22" stroke="#FFB981" fill="none" stroke-width="5"/>'+''.join('<circle cx="'+str(x)+'" cy="'+str(y)+'" r="7" fill="#EEF5FD"/>'for x,y in[(26,82),(61,26),(104,52),(83,104)])
+})
+
 for game in GAMES:
     base = ROOT / game['slug']
     for sub, content in [('', home(game)), ('privacy', privacy(game)), ('terms', terms(game))]:
         path = base / sub / 'index.html';path.parent.mkdir(parents=True, exist_ok=True);path.write_text(content)
     (ROOT / 'img/games' / (game['slug']+'-mark.svg')).write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="30" fill="'+game['background']+'"/>'+MARKS[game['symbol']]+'</svg>\n')
-print('Generated 5 product pages, 5 privacy policies, 5 terms and 5 web marks.')
+print('Generated',len(GAMES),'product pages, policies, terms and web marks.')

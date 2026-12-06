@@ -1,7 +1,412 @@
 [
-  {"slug":"jovibop","name":"Jovibop","package":"com.lvsmsmch.pocketcosmos","kind":"Planet merge puzzle","tagline":"Little planets. A giant finale.","description":"Drop a planet, find its twin and watch your little cosmos grow. Work your way through the Solar System, then bring two Jupiters together for the grand finale.","accent":"#FFD65A","background":"#433397","symbol":"planet","features":[["A cosmic chain","Merge eight familiar planets, from tiny Mercury to mighty Jupiter."],["A finish worth chasing","Join two Jupiters to complete a run and see your active completion time."],["A daily twist","Take on an orbital delivery order with a limited number of drops."]],"steps":["Drag to aim, then release to drop a planet.","Bring matching planets together to grow the next one.","Keep the vessel clear and merge two Jupiters to finish."],"local":"your best score, recent top results, attempt identifiers, daily-mission completion and your language, sound and vibration settings","resume":"The active physical board is held in memory and is not restored after the app process ends."},
-  {"slug":"hexaloom","name":"Hexaloom","package":"com.lvsmsmch.hexadrop","kind":"Hexagonal block puzzle","tagline":"A little space for lovely combos.","description":"Make room for one more shape. Set colourful pieces into a honeycomb, complete lines in three directions and keep your next move in mind.","accent":"#F08B80","background":"#12645F","symbol":"hex","features":[["Three ways to clear","Complete a line along any of the honeycomb's three directions."],["Your own pace","No countdown and no campaign. Just one endless board and your next idea."],["A satisfying fit","Pick from three shapes, find a home for each and build a better score."]],"steps":["Choose a shape from the tray.","Drag it onto an open part of the honeycomb.","Complete full lines and leave room for the next set."],"local":"your best score, top results, attempt identifiers and your language, sound, vibration and reduced-motion settings","resume":"The active board is held in memory and is not restored after the app process ends."},
-  {"slug":"numibop","name":"Numibop","package":"com.lvsmsmch.mergeshot","kind":"Number merge arcade","tagline":"Small numbers. Big chain reactions.","description":"Five lanes, one next number and plenty of possibilities. Launch a tile, connect equal values and turn a clever shot into a colourful chain reaction.","accent":"#64DDCB","background":"#103E4A","symbol":"number","features":[["Pick your lane","Plan across five columns and keep an eye on the next tile."],["Build bigger numbers","Chain matching values together and chase 2048 and beyond."],["Come back to your run","Your unfinished board is saved locally, ready for another short break."]],"steps":["Choose one of the five lanes.","Launch your current tile into matching values.","Make chains and keep the columns from filling up."],"local":"your best score, highest tile, chain records, top results, unfinished board, attempt identifiers and your language, volume, vibration, guide and animation settings","resume":"The game can restore an unfinished round from its local save. This is not an online backup or cross-device sync."},
-  {"slug":"slabloom","name":"Slabloom","package":"com.lvsmsmch.skyline","kind":"One-tap tower stacker","tagline":"One tap. One more floor.","description":"Find your rhythm and build into the changing sky. Stop each moving slab over your tower: a clean landing keeps you growing, while the overhang falls away.","accent":"#FFB398","background":"#332347","symbol":"tower","features":[["A single well-timed tap","Line up the next slab before the tower gets too narrow."],["A little room to recover","Three perfect landings in a row restore some of your lost width."],["From day into night","Pastel floors, drifting clouds and a sky that changes as you climb."]],"steps":["Watch the slab moving above your tower.","Tap to place it; the part hanging over the edge is cut away.","Build as high as you can before a slab misses the tower."],"local":"your best height, perfect-landing streak record, top results, attempt identifiers and your language, volume, vibration and effect settings","resume":"The active tower is held in memory and is not restored after the app process ends."},
-  {"slug":"tintibop","name":"Tintibop","package":"com.lvsmsmch.oddone","kind":"Colour spotting game","tagline":"One tiny twist of colour.","description":"One circle has a different shade. Find it before time runs out, then look a little closer as the grid grows and the colours get harder to tell apart.","accent":"#C6F19D","background":"#263B3B","symbol":"dots","features":[["Spot the different shade","A fresh colour and a single odd circle in every field."],["A growing challenge","The grid grows from 2 by 2 to 6 by 6, with 3 to 5 seconds to answer."],["A personal best","See how far you get and compare your average response time."]],"steps":["Look for the circle with a slightly different colour.","Tap it before the timer runs out.","Keep finding the odd one; a mistake or timeout ends the run."],"local":"your best score, top results, average response times, attempt identifiers and your language, sound and vibration settings","resume":"The active attempt is held in memory and is not restored after the app process ends."}
+  {
+    "slug": "jovibop",
+    "name": "Jovibop",
+    "package": "com.lvsmsmch.pocketcosmos",
+    "kind": "Planet merge puzzle",
+    "tagline": "Little planets. A giant finale.",
+    "description": "Drop a planet, find its twin and watch your little cosmos grow. Work your way through the Solar System, then bring two Jupiters together for the grand finale.",
+    "accent": "#FFD65A",
+    "background": "#433397",
+    "symbol": "planet",
+    "features": [
+      [
+        "A cosmic chain",
+        "Merge eight familiar planets, from tiny Mercury to mighty Jupiter."
+      ],
+      [
+        "A finish worth chasing",
+        "Join two Jupiters to complete a run and see your active completion time."
+      ],
+      [
+        "A daily twist",
+        "Take on an orbital delivery order with a limited number of drops."
+      ]
+    ],
+    "steps": [
+      "Drag to aim, then release to drop a planet.",
+      "Bring matching planets together to grow the next one.",
+      "Keep the vessel clear and merge two Jupiters to finish."
+    ],
+    "local": "your best score, recent top results, attempt identifiers, daily-mission completion and your language, sound and vibration settings",
+    "resume": "The active physical board is held in memory and is not restored after the app process ends."
+  },
+  {
+    "slug": "hexaloom",
+    "name": "Hexaloom",
+    "package": "com.lvsmsmch.hexadrop",
+    "kind": "Hexagonal block puzzle",
+    "tagline": "A little space for lovely combos.",
+    "description": "Make room for one more shape. Set colourful pieces into a honeycomb, complete lines in three directions and keep your next move in mind.",
+    "accent": "#F08B80",
+    "background": "#12645F",
+    "symbol": "hex",
+    "features": [
+      [
+        "Three ways to clear",
+        "Complete a line along any of the honeycomb's three directions."
+      ],
+      [
+        "Your own pace",
+        "No countdown and no campaign. Just one endless board and your next idea."
+      ],
+      [
+        "A satisfying fit",
+        "Pick from three shapes, find a home for each and build a better score."
+      ]
+    ],
+    "steps": [
+      "Choose a shape from the tray.",
+      "Drag it onto an open part of the honeycomb.",
+      "Complete full lines and leave room for the next set."
+    ],
+    "local": "your best score, top results, attempt identifiers and your language, sound, vibration and reduced-motion settings",
+    "resume": "The active board is held in memory and is not restored after the app process ends."
+  },
+  {
+    "slug": "numibop",
+    "name": "Numibop",
+    "package": "com.lvsmsmch.mergeshot",
+    "kind": "Number merge arcade",
+    "tagline": "Small numbers. Big chain reactions.",
+    "description": "Five lanes, one next number and plenty of possibilities. Launch a tile, connect equal values and turn a clever shot into a colourful chain reaction.",
+    "accent": "#64DDCB",
+    "background": "#103E4A",
+    "symbol": "number",
+    "features": [
+      [
+        "Pick your lane",
+        "Plan across five columns and keep an eye on the next tile."
+      ],
+      [
+        "Build bigger numbers",
+        "Chain matching values together and chase 2048 and beyond."
+      ],
+      [
+        "Come back to your run",
+        "Your unfinished board is saved locally, ready for another short break."
+      ]
+    ],
+    "steps": [
+      "Choose one of the five lanes.",
+      "Launch your current tile into matching values.",
+      "Make chains and keep the columns from filling up."
+    ],
+    "local": "your best score, highest tile, chain records, top results, unfinished board, attempt identifiers and your language, volume, vibration, guide and animation settings",
+    "resume": "The game can restore an unfinished round from its local save. This is not an online backup or cross-device sync."
+  },
+  {
+    "slug": "slabloom",
+    "name": "Slabloom",
+    "package": "com.lvsmsmch.skyline",
+    "kind": "One-tap tower stacker",
+    "tagline": "One tap. One more floor.",
+    "description": "Find your rhythm and build into the changing sky. Stop each moving slab over your tower: a clean landing keeps you growing, while the overhang falls away.",
+    "accent": "#FFB398",
+    "background": "#332347",
+    "symbol": "tower",
+    "features": [
+      [
+        "A single well-timed tap",
+        "Line up the next slab before the tower gets too narrow."
+      ],
+      [
+        "A little room to recover",
+        "Three perfect landings in a row restore some of your lost width."
+      ],
+      [
+        "From day into night",
+        "Pastel floors, drifting clouds and a sky that changes as you climb."
+      ]
+    ],
+    "steps": [
+      "Watch the slab moving above your tower.",
+      "Tap to place it; the part hanging over the edge is cut away.",
+      "Build as high as you can before a slab misses the tower."
+    ],
+    "local": "your best height, perfect-landing streak record, top results, attempt identifiers and your language, volume, vibration and effect settings",
+    "resume": "The active tower is held in memory and is not restored after the app process ends."
+  },
+  {
+    "slug": "tintibop",
+    "name": "Tintibop",
+    "package": "com.lvsmsmch.oddone",
+    "kind": "Colour spotting game",
+    "tagline": "One tiny twist of colour.",
+    "description": "One circle has a different shade. Find it before time runs out, then look a little closer as the grid grows and the colours get harder to tell apart.",
+    "accent": "#C6F19D",
+    "background": "#263B3B",
+    "symbol": "dots",
+    "features": [
+      [
+        "Spot the different shade",
+        "A fresh colour and a single odd circle in every field."
+      ],
+      [
+        "A growing challenge",
+        "The grid grows from 2 by 2 to 6 by 6, with 3 to 5 seconds to answer."
+      ],
+      [
+        "A personal best",
+        "See how far you get and compare your average response time."
+      ]
+    ],
+    "steps": [
+      "Look for the circle with a slightly different colour.",
+      "Tap it before the timer runs out.",
+      "Keep finding the odd one; a mistake or timeout ends the run."
+    ],
+    "local": "your best score, top results, average response times, attempt identifiers and your language, sound and vibration settings",
+    "resume": "The active attempt is held in memory and is not restored after the app process ends."
+  },
+  {
+    "slug": "signal-encore",
+    "name": "Signal Encore",
+    "package": "com.lvsmsmch.echo",
+    "kind": "Light and sound memory game",
+    "tagline": "Hear it. Hold it. Play it back.",
+    "description": "A little light show becomes a memory challenge. Watch sixteen pads, listen to their tones and repeat the growing sequence before your memory loses the beat.",
+    "accent": "#E8FA76",
+    "background": "#272C2E",
+    "symbol": "pads",
+    "features": [
+      [
+        "One more note",
+        "Repeat the sequence correctly and another step joins the pattern."
+      ],
+      [
+        "Listen as well as look",
+        "Each numbered pad has its own tone, with clear gaps between flashes."
+      ],
+      [
+        "A daily sequence",
+        "Try a date-based sequence shared by everyone on the same UTC day."
+      ]
+    ],
+    "steps": [
+      "Watch and listen while the pads light up.",
+      "Tap the same pads in the same order.",
+      "Keep the sequence going. A mistake or eight seconds without an answer ends the attempt."
+    ],
+    "local": "your best result, top local results, attempt identifiers and your language, sound and vibration settings",
+    "resume": "The current sequence is held in memory. Scores and settings remain saved, but the active sequence does not resume after the app process ends.",
+    "date": "6 December 2026",
+    "screens": [
+      [
+        "home",
+        "Main menu",
+        "main menu from the English development build"
+      ],
+      [
+        "game",
+        "In the game",
+        "gameplay interface from the English development build"
+      ],
+      [
+        "settings",
+        "Settings",
+        "settings with language, sound, vibration and legal links"
+      ]
+    ]
+  },
+  {
+    "slug": "ten-please",
+    "name": "Ten, Please!",
+    "package": "com.lvsmsmch.maketen",
+    "kind": "Two-minute number puzzle",
+    "tagline": "A little rectangle. A perfect ten.",
+    "description": "Draw a rectangle around numbers that add up to ten. Clear a bigger group for a bigger score and see how much room you can make in two minutes.",
+    "accent": "#FFCDA2",
+    "background": "#853E32",
+    "symbol": "ten",
+    "features": [
+      [
+        "Find a ten",
+        "Select at least two numbers whose total is exactly ten. Empty spaces inside your rectangle are allowed."
+      ],
+      [
+        "Make the group count",
+        "Larger groups earn more points. Cleared numbers stay gone; no new tiles fall in."
+      ],
+      [
+        "A short daily break",
+        "Play a fresh board or compare your approach on a date-based daily board."
+      ]
+    ],
+    "steps": [
+      "Drag a rectangle across the number grid.",
+      "Release when its numbers add up to ten.",
+      "Clear as much as possible before time runs out or no valid rectangle remains."
+    ],
+    "local": "your best result, top local results, attempt identifiers and your language, sound and vibration settings",
+    "resume": "The current board and countdown are held in memory. Scores and settings remain saved, but an unfinished timed board does not resume after the app process ends.",
+    "date": "6 December 2026",
+    "screens": [
+      [
+        "home",
+        "Main menu",
+        "main menu from the English development build"
+      ],
+      [
+        "game",
+        "In the game",
+        "gameplay interface from the English development build"
+      ],
+      [
+        "settings",
+        "Settings",
+        "settings with language, sound, vibration and legal links"
+      ]
+    ]
+  },
+  {
+    "slug": "irovella",
+    "name": "Irovella",
+    "package": "com.lvsmsmch.hue",
+    "kind": "Colour gradient puzzle",
+    "tagline": "Give every colour its place.",
+    "description": "Turn a shuffled field of colour into a smooth gradient. Swap tiles, follow the fixed corners and enjoy a puzzle with room to think and no ticking clock.",
+    "accent": "#E6CC9D",
+    "background": "#3D284A",
+    "symbol": "gradient",
+    "features": [
+      [
+        "A quiet colour puzzle",
+        "Arrange the colours into a smooth two-dimensional gradient without a timer."
+      ],
+      [
+        "Four steady corners",
+        "The corners stay fixed while you swap the tiles between them."
+      ],
+      [
+        "Pick up where you paused",
+        "Undo moves and return to your saved unfinished puzzle. Boards grow from 3 by 3 to 6 by 6."
+      ]
+    ],
+    "steps": [
+      "Use the fixed corners to understand the gradient.",
+      "Tap two movable tiles or drag one onto another to swap them.",
+      "Restore the smooth colour field to unlock the next puzzle."
+    ],
+    "local": "your unlocked level, unfinished puzzle, move history, best result, completed-level results, attempt identifiers and your language, sound and vibration settings",
+    "resume": "The game saves your unfinished field and validates the stored move history when loading it. This is local progress, not an online backup or cross-device sync.",
+    "date": "6 December 2026",
+    "screens": [
+      [
+        "home",
+        "Main menu",
+        "main menu from the English development build"
+      ],
+      [
+        "game",
+        "In the game",
+        "gameplay interface from the English development build"
+      ],
+      [
+        "settings",
+        "Settings",
+        "settings with language, sound, vibration and legal links"
+      ]
+    ]
+  },
+  {
+    "slug": "red-block-dispatch",
+    "name": "Red Block Dispatch",
+    "package": "com.lvsmsmch.slideout",
+    "kind": "Sliding block escape puzzle",
+    "tagline": "Clear the route. Send red through.",
+    "description": "A crowded little grid stands between the red block and the exit. Slide the other blocks along their tracks and find a route through the traffic.",
+    "accent": "#EAAF81",
+    "background": "#244A43",
+    "symbol": "dispatch",
+    "features": [
+      [
+        "One way to move",
+        "Every block slides along its long side. Make space before moving the red block."
+      ],
+      [
+        "A route exists",
+        "Generated puzzles include a verified sequence of legal moves that reaches the exit."
+      ],
+      [
+        "Try another approach",
+        "Undo a move, restart the same puzzle or return later to your locally saved board."
+      ]
+    ],
+    "steps": [
+      "Drag a block along its long side.",
+      "Move the other blocks out of the red block's way.",
+      "Slide the red block to the right edge to complete the puzzle."
+    ],
+    "local": "your unlocked level, unfinished puzzle, move history, best result, completed-level results, attempt identifiers and your language, sound and vibration settings",
+    "resume": "The game saves the current level and move history so it can reconstruct an unfinished board. This is local progress, not an online backup or cross-device sync.",
+    "date": "6 December 2026",
+    "screens": [
+      [
+        "home",
+        "Main menu",
+        "main menu from the English development build"
+      ],
+      [
+        "game",
+        "In the game",
+        "gameplay interface from the English development build"
+      ],
+      [
+        "settings",
+        "Settings",
+        "settings with language, sound, vibration and legal links"
+      ]
+    ]
+  },
+  {
+    "slug": "trace-assembly",
+    "name": "Trace Assembly",
+    "package": "com.lvsmsmch.oneline",
+    "kind": "One-stroke logic puzzle",
+    "tagline": "Every edge. One continuous idea.",
+    "description": "Follow the figure with one continuous route, using every edge exactly once. Draw across the blueprint, revisit dots when needed and find the path that fits.",
+    "accent": "#FFB981",
+    "background": "#24416B",
+    "symbol": "trace",
+    "features": [
+      [
+        "Use every edge once",
+        "Dots can be revisited, but an edge cannot be used twice."
+      ],
+      [
+        "A path worth finding",
+        "Each generated figure is connected and comes with a verified complete route."
+      ],
+      [
+        "Keep your place",
+        "Drag or tap, lift your finger without losing the path, and use Undo when you need to backtrack."
+      ]
+    ],
+    "steps": [
+      "Choose a starting dot; use an odd-degree dot when the figure has two.",
+      "Trace along the edges, or tap adjacent dots.",
+      "Use every edge once to complete the figure and continue to the next puzzle."
+    ],
+    "local": "your unlocked level, unfinished puzzle, move history, best result, completed-level results, attempt identifiers and your language, sound and vibration settings",
+    "resume": "The game saves your current level and traced path, and checks that the saved path contains legal moves when restoring it. This is local progress, not an online backup or cross-device sync.",
+    "date": "6 December 2026",
+    "screens": [
+      [
+        "home",
+        "Main menu",
+        "main menu from the English development build"
+      ],
+      [
+        "game",
+        "In the game",
+        "gameplay interface from the English development build"
+      ],
+      [
+        "settings",
+        "Settings",
+        "settings with language, sound, vibration and legal links"
+      ]
+    ]
+  }
 ]

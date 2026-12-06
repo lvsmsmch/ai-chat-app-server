@@ -75,3 +75,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   .game-tabs { padding-left: 16px; padding-right: 16px; gap: 12px 20px; }
   .screen-gallery { grid-template-columns: minmax(0,290px); gap: 32px; }
 }
+
+/* New games keep their own visual accents. */
+.signal-encore { --accent: #E8FA76; --glow: #272C2E; }
+.ten-please { --accent: #FFCDA2; --glow: #853E32; }
+.irovella { --accent: #E6CC9D; --glow: #3D284A; }
+.red-block-dispatch { --accent: #EAAF81; --glow: #244A43; }
+.trace-assembly { --accent: #FFB981; --glow: #24416B; }
+.screen-gallery { grid-template-columns: repeat(auto-fit,minmax(180px,270px)); }
+@media (max-width:420px) { .screen-gallery { grid-template-columns:minmax(0,290px); } }

@@ -30,7 +30,7 @@ git push origin HEAD:q7apps-site
 
 ## Offline games
 
-The catalogue also contains five games in development. Their product pages live
+The catalogue also contains ten games in development. Their product pages live
 on the existing domain, without new DNS records or nginx changes:
 
 | Game | Product page | Privacy | Terms |
@@ -73,3 +73,20 @@ changes. Operator/contact information follows the existing public Imprint.
 The nginx log rotation was checked: daily, 14 rotated files. Update the retention
 text if that configuration changes. Neither the Lunivo/Fret sites nor API/server
 configuration is part of this deployment.
+
+
+## Games added on 6 December 2026
+
+| Game | Product page |
+| --- | --- |
+| Signal Encore | `/signal-encore/` |
+| Ten, Please! | `/ten-please/` |
+| Irovella | `/irovella/` |
+| Red Block Dispatch | `/red-block-dispatch/` |
+| Trace Assembly | `/trace-assembly/` |
+
+Each product page has `/privacy/` and `/terms/` routes. The fifteen new WebP screenshots show English home, gameplay and settings screens from native macOS Defold builds on 6 December 2026, after the display-name changes and addition of legal links. Only the macOS title bar was cropped; game content was not repainted. Original captures are in `arcade-games/apk/website-five-2026-12-06/` on the editing machine. They are development previews, not Android hardware captures.
+
+These five policies describe local-only game data, support email and website access logs. Signal Encore and Ten, Please! keep scores but do not resume active rounds after process termination; Irovella, Red Block Dispatch and Trace Assembly save unfinished puzzles and validate them on load. The public Imprint no longer links to the discontinued ODR platform (European Commission: https://consumer-redress.ec.europa.eu/site-relocation_en).
+
+Names use different structures: a musical phrase, a playful request, one abstract brand, a three-word dispatch title and a drafting title. Preliminary exact-name web/Play/App Store searches did not identify obvious game-title matches; this is not formal trademark clearance. The old five display names and package IDs are unchanged. No debug APK or unverified store link is published.
