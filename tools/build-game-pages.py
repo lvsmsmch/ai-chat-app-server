@@ -15,6 +15,7 @@ def shell(game, page, content):
     base = '/' + slug + '/'
     title = name + ' - ' + game['kind'] if page == 'Home' else page + ' - ' + name
     description = game['description'] if page == 'Home' else page + ' for ' + name + ', an offline game by q7apps.'
+    content = release_content(game, content)
     suffix = '' if page == 'Home' else ('privacy/' if page == 'Privacy Policy' else 'terms/')
     nav = ''.join('<a href="' + href + '"' + (' aria-current="page"' if label == page else '') + '>' + label + '</a>'
                   for label, href in [('Home', base), ('Privacy Policy', base + 'privacy/'), ('Terms of Service', base + 'terms/')])
@@ -41,6 +42,27 @@ def shell(game, page, content):
 <a href="''' + base + '''">''' + name + '''</a><a href="''' + base + '''privacy/">Privacy Policy</a><a href="''' + base + '''terms/">Terms of Service</a><a href="/imprint/">Imprint</a><a href="/">All apps</a>
 </nav></div></footer></body></html>
 '''
+
+
+def release_content(game, content):
+    if not game.get('ads'):
+        return content
+    content=content.replace('with no advertising, in-app purchases or built-in analytics.', 'with interstitial advertising between completed rounds and optional update notifications. There are no in-app purchases or separate gameplay analytics.')
+    content=content.replace('It describes the current offline game.', 'It covers version 1.0.0, including Google AdMob advertising and optional Firebase Cloud Messaging notifications. Gameplay itself can be played offline.')
+    content=content.replace('No advertising, advertising identifiers, analytics SDKs or automatic crash-reporting service are integrated in the current game.', 'The game integrates Google AdMob, the Google User Messaging Platform (UMP), and Firebase Cloud Messaging. There is no separate Google Analytics or Crashlytics integration. Advertising SDKs may still collect their own interactions and diagnostics as explained below.')
+    content=content.replace('<h2>2. Data stored on your device</h2>', '''<h2>Advertising and privacy choices</h2>
+<p>Interstitial ads may appear at natural breaks when you leave a completed round. They do not appear during active play, on launch or simply when pausing. We limit opportunities in the game and cap the AdMob unit at one impression per three minutes. Ads require a connection; unavailable ads do not block play.</p>
+<p>Google's advertising SDK can collect and share IP addresses (including approximate location derived from IP), advertising and app/device identifiers, ad and app interactions, and diagnostics such as crashes, performance and device information for advertising, measurement and fraud prevention. The app does not request precise or coarse location permission. Advertising data is transmitted using TLS.</p>
+<p>Where required, Google's UMP presents a privacy message before ad requests. Your choices determine the permitted ad processing, including personalized, non-personalized or limited ads where supported. Declining personalization does not necessarily mean no ads or no processing: permitted limited processing may still be needed for delivery, security and fraud prevention. When required by UMP, Settings includes Privacy choices to revisit your selection. You may withdraw consent there, and reset or delete your advertising ID in Android settings. Consent is the basis for processing that requires it; permitted security and fraud-prevention processing may rely on legitimate interests or legal obligations. See <a href="https://policies.google.com/technologies/ads">Google's advertising privacy information</a> and <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+<h2>Optional notifications</h2>
+<p>Notifications are off by default. Enabling Notifications in Settings asks for Android notification permission where required and subscribes the installation to Jovibop update messages through Firebase Cloud Messaging (FCM). FCM processes an installation identifier, registration token, network/device information and delivery metadata to deliver these messages. It does not need your email, contacts, scores or an account with us. We do not upload the score or board to Firebase.</p>
+<p>You can switch notifications off in the game or Android settings. The in-game switch disables automatic FCM initialization and requests topic unsubscription and deletion of the FCM token; completing these requests requires a connection. Google retains technical records according to its service retention rules. This optional subscription relies on your consent, which you can withdraw without affecting prior lawful processing. See <a href="https://firebase.google.com/support/privacy">Firebase privacy and retention information</a>. Google Analytics is not enabled for this project.</p>
+<h2>2. Data stored on your device</h2>''')
+    content=content.replace('We do not sell personal data or share it for targeted advertising.', 'We do not sell personal data ourselves. Google advertising services process and share advertising data as described above; available choices depend on your region and consent. The website itself has no advertising trackers.')
+    content=content.replace("This version has no game registration, chat or player uploads, and we do not knowingly collect children's personal data through gameplay.", "The game has no registration, chat or player uploads. Advertising and notification data handling is described above.")
+    content=content.replace('No subscription, advertising or in-app purchases are included in this version.', 'This version includes interstitial ads between completed rounds and optional update notifications. There is no subscription or in-app purchase. Ad availability is not guaranteed; declining optional notifications does not prevent gameplay.')
+    content=content.replace('explains local saves, optional support correspondence and website server logs.', 'explains local saves, Google advertising and consent, optional Firebase notifications, support correspondence and website server logs.')
+    return content
 
 
 def home(game):
