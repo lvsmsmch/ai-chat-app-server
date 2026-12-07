@@ -19,8 +19,8 @@
         "Join two Jupiters to complete a run and see your active completion time."
       ],
       [
-        "A daily twist",
-        "Take on an orbital delivery order with a limited number of drops."
+        "Your personal best",
+        "Keep your top five runs on your device and try to beat your best score."
       ]
     ],
     "steps": [
@@ -28,7 +28,7 @@
       "Bring matching planets together to grow the next one.",
       "Keep the vessel clear and merge two Jupiters to finish."
     ],
-    "local": "your best score, recent top results, attempt identifiers, daily-mission completion and your language, sound and vibration settings",
+    "local": "your best score, recent top results, attempt identifiers, your language, sound and vibration settings",
     "resume": "The active physical board is held in memory and is not restored after the app process ends.",
     "ads": true,
     "date": "7 December 2026"
