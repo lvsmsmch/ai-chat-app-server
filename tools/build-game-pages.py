@@ -65,7 +65,7 @@ def release_content(game, content):
     content=content.replace("This version has no game registration, chat or player uploads, and we do not knowingly collect children's personal data through gameplay.", "The game has no registration, chat or player uploads. Advertising and notification data handling is described above.")
     content=content.replace('No subscription, advertising or in-app purchases are included in this version.', 'This version includes interstitial ads between completed rounds and optional update notifications. There is no subscription or in-app purchase. Ad availability is not guaranteed; declining optional notifications does not prevent gameplay.')
     content=content.replace('explains local saves, optional support correspondence and website server logs.', 'explains local saves, Google advertising and consent, optional Firebase notifications, support correspondence and website server logs.')
-    return content
+    return content.replace('Jovibop', game['name'])
 
 
 def home(game):

@@ -63,7 +63,9 @@
       "Complete full lines and leave room for the next set."
     ],
     "local": "your best score, top results, attempt identifiers and your language, sound, vibration and reduced-motion settings",
-    "resume": "The active board is held in memory and is not restored after the app process ends."
+    "resume": "The active board is held in memory and is not restored after the app process ends.",
+    "ads": true,
+    "date": "7 December 2026"
   },
   {
     "slug": "numibop",
