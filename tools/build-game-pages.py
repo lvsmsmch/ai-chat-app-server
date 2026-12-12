@@ -98,13 +98,47 @@ def operator():
     return '<div class="box"><p><strong>Operator and controller</strong><br>q7apps / Lvsmsmch - Andrii Maltsev<br>Feichtner Str. 23<br>83349 Palling, Germany<br><a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p></div>'
 
 
+def android_privacy(game):
+    coins = '''
+<p>Red Block Dispatch also supports an optional pack of 30 coins for hints where available. To credit a completed purchase only once, the game keeps a purchase record and coin balance on your device. It uses Google Play to acknowledge or consume a purchase as appropriate. Spent coins and the local wallet are not synced by q7apps across devices.</p>''' if game.get('coin_purchases') else ''
+    return '''
+<h3>Advertising and privacy choices</h3>
+<p>The Android game uses Google AdMob to show interstitial ads between completed rounds. Google can collect and share IP addresses (which can indicate approximate location), advertising and other app or device identifiers, app and ad interactions, and diagnostics such as crash or performance data. These data are used to deliver and measure ads, analyse usage, and detect fraud and abuse. Google and eligible advertising partners may receive data according to your choices and applicable rules.</p>
+<p>Google's User Messaging Platform (UMP) checks whether an advertising privacy message is required and stores your advertising choices. In the EEA, UK and Switzerland, use <strong>Settings &gt; Privacy choices</strong> when the option is available to review or change your choices, including withdrawing consent. Declining personalized ads may still allow non-personalized or limited ads where permitted. Android also lets you reset or delete your advertising ID. See <a href="https://policies.google.com/technologies/ads">Google's advertising privacy information</a>.</p>
+<h3>Analytics and crash reports</h3>
+<p>Google Analytics for Firebase measures how the game is used. It can receive app-instance and advertising identifiers, approximate location derived from IP, device and app details, and events such as sessions, screens viewed, game mode, level, round outcome and score. If you buy an item through Google Play while analytics is enabled, Google Analytics can also record the product, price, currency and quantity.</p>
+<p>Firebase Crashlytics helps us diagnose failures. It can receive crash and error reports, stack traces, recent app events, device and app details and installation identifiers. Analytics and Crashlytics reporting are disabled by default. The game enables them when Google's UMP indicates that ad requests are allowed. UMP's status is based on regional requirements and advertising choices. The game currently has no separate Analytics or Crashlytics switch. Removing ads does not itself disable these services.</p>
+<h3>Optional notifications</h3>
+<p>Firebase Cloud Messaging (FCM) uses a Firebase installation identifier, a registration token and technical delivery information to send game updates when your device allows notifications. On Android 13 and later, Android asks for permission. You can turn notifications off in Android's app settings. The next time the game runs with a connection, it attempts to unsubscribe and delete the FCM registration token. This does not erase the Firebase installation identifier or data already processed.</p>
+<h3>Optional purchases</h3>
+<p>When available, a one-time Remove Ads purchase disables interstitial ads in this game. Google Play processes the payment and provides the app with product identifiers, purchase status and a purchase token so the app can verify and restore ownership. We do not receive your card or bank details from the game. Google Play handles payment records and refunds under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>''' + coins + '''
+<h3>Sharing, security and retention</h3>
+<p>The game sends the data above to Google services using encrypted connections. We use Firebase reports to understand usage and fix errors. Google processes advertising and payments for the purposes described above. Google describes its processing in <a href="https://policies.google.com/privacy">its Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase's privacy and retention information</a>.</p>
+<p>Google retains advertising and payment records according to the purpose and its <a href="https://policies.google.com/technologies/retention">retention rules</a>. User-level and event-level analytics data follow the <a href="https://support.google.com/analytics/answer/7667196">Analytics retention settings</a> for the game. Google keeps Crashlytics traces and associated identifiers for 90 days before starting deletion. Firebase keeps installation identifiers used by FCM until a deletion request is made through its API. Turning off notifications stops future delivery after unsubscription, while retained records follow the service rules. Contact us using the email above to ask what can be accessed or deleted. Clearing the app's local storage does not erase records previously sent to Google.</p>'''
+
+
 def privacy(game):
-    name, slug = game['name'], game['slug']
-    body = '''<main class="doc game-document"><h1>Privacy Policy</h1><p class="meta">''' + name + ' &middot; Last updated: ' + game.get('date', DATE) + '''</p>
-<p>This policy covers ''' + name + ' (Android package <code>' + game['package'] + '</code>) and its product pages at <code>q7apps.online/' + slug + '''/</code>. It describes the current offline game. The other q7apps products have their own policies.</p>
+    name, slug = game.get('privacy_name', game['name']), game['slug']
+    mobile = 'android_privacy_date' in game
+    updated = game.get('android_privacy_date', game.get('date', DATE))
+    scope = 'Core gameplay is available offline. Advertising, Firebase services and purchases need a connection.' if mobile else 'It describes the current offline game.'
+    gameplay = ('The game processes gameplay on your device. Saved boards, settings and personal records stay on your device. '
+                'The game works without a q7apps account, online leaderboard or cloud saves. Firebase Analytics may receive limited gameplay events as described below.' if mobile else
+                'The game processes gameplay on your device. We do not operate a game account, online leaderboard or cloud-save service for this version, and the game does not upload your scores or gameplay history to us. No advertising, advertising identifiers, analytics SDKs or automatic crash-reporting service are integrated in the current game.')
+    mobile_sections = android_privacy(game) if mobile else ''
+    mobile_bases = ('\n<p>Where consent is required for advertising, accessing information on your device or other processing, Article 6(1)(a) GDPR applies to processing based on that consent. '
+                    'We use permitted service diagnostics, security and fraud-prevention data to keep the game reliable and prevent abuse under Article 6(1)(f) where applicable. '
+                    'Processing needed to provide an item you purchase comes under Article 6(1)(b). You can withdraw consent for future processing without affecting the lawfulness of processing that already occurred.</p>' if mobile else '')
+    advertising_sharing = ('The website has no advertising trackers. Advertising partners may receive data from AdMob as described above.' if mobile else
+                           'We do not sell personal data or share it for targeted advertising.')
+    children = ('The game has no registration, chat or player uploads. The sections above describe data handled by the Android SDKs. '
+                'A parent or guardian may contact us about their child\'s data.' if mobile else
+                "This version has no game registration, chat or player uploads, and we do not knowingly collect children's personal data through gameplay. A parent or guardian may contact us about information sent to support.")
+    body = '''<main class="doc game-document"><h1>Privacy Policy</h1><p class="meta">''' + escape(name) + ' &middot; Last updated: ' + updated + '''</p>
+<p>This policy covers ''' + escape(name) + ' (Android package <code>' + game['package'] + '</code>) and its product pages at <code>q7apps.online/' + slug + '''/</code>. ''' + scope + ''' The other q7apps products have their own policies.</p>
 ''' + operator() + '''
 <h2>1. Playing the game</h2>
-<p>The game processes gameplay on your device. We do not operate a game account, online leaderboard or cloud-save service for this version, and the game does not upload your scores or gameplay history to us. No advertising, advertising identifiers, analytics SDKs or automatic crash-reporting service are integrated in the current game.</p>
+<p>''' + gameplay + '''</p>''' + mobile_sections + '''
 <h2>2. Data stored on your device</h2>
 <p>The game saves ''' + escape(game['local']) + '''. These records are used to remember your preferences, show your personal results and avoid duplicate attempts. They do not contain a player profile, email address or contact list.</p>
 <p>''' + escape(game['resume']) + ''' The game does not request access to your contacts, camera, microphone or precise location. Sound and vibration use the corresponding device functions.</p>
@@ -118,16 +152,16 @@ def privacy(game):
 <p>These pages use no analytics, advertising pixels, cookies, local storage or third-party fonts. Images and styles are served from this site. Our hosting provider, DigitalOcean, processes normal web requests. Server logs can contain your IP address, request time, requested URL, response code, browser information and referring page.</p>
 <p>We use these logs to deliver the site, investigate errors and protect against abuse. The current server configuration rotates logs daily and keeps 14 rotated files, so routine logs are normally removed within about 15 days. Relevant records may be kept longer where needed to investigate a security incident or meet a legal obligation. The website has no contact form or public user profiles.</p>
 <h2>6. Legal bases and recipients</h2>
-<p>For personal data we receive through the website or support, we rely on legitimate interests under Article 6(1)(f) GDPR to operate a secure website and answer enquiries. Article 6(1)(b) applies where necessary to handle a request about our agreement with you, and Article 6(1)(c) where a legal obligation requires processing.</p>
-<p>Data is processed by the hosting and email providers needed for those purposes and may be disclosed where lawfully required. We do not sell personal data or share it for targeted advertising. Opening an external store link, an email link or another website brings you under that provider's own privacy terms.</p>
+<p>For personal data we receive through the website or support, we rely on legitimate interests under Article 6(1)(f) GDPR to operate a secure website and answer enquiries. Article 6(1)(b) applies where necessary to handle a request about our agreement with you, and Article 6(1)(c) where a legal obligation requires processing.</p>''' + mobile_bases + '''
+<p>Data is processed by the hosting and email providers needed for those purposes and may be disclosed where lawfully required. ''' + advertising_sharing + ''' Opening an external store link, an email link or another website brings you under that provider's own privacy terms.</p>
 <p>Provider processing may take place outside the EEA. Google describes its applicable international transfer safeguards in its <a href="https://policies.google.com/privacy/frameworks">data transfer framework information</a>; DigitalOcean publishes its <a href="https://www.digitalocean.com/legal/privacy-policy">privacy information</a>.</p>
 <h2>7. Your rights</h2>
 <p>Where the GDPR applies, you may request access, correction, erasure, restriction or portability of personal data we hold, where the relevant conditions are met. You may object to processing based on legitimate interests. Contact <a href="mailto:''' + EMAIL + '">' + EMAIL + '''</a>. We may need proportionate information to verify a request. You may complain to a competent data protection authority; in Bavaria, information is available from <a href="https://www.lda.bayern.de/en/index.html">BayLDA</a>.</p>
 <h2>8. Children</h2>
-<p>This version has no game registration, chat or player uploads, and we do not knowingly collect children's personal data through gameplay. A parent or guardian may contact us about information sent to support. We will assess the request and remove information that is no longer needed or must be deleted.</p>
+<p>''' + children + ''' We will assess the request and remove information that is no longer needed or must be deleted.</p>
 <h2>9. Changes and contact</h2>
 <p>Future features that change data handling will need an updated policy. We publish changes here with a revised date and provide any additional notice or consent required by law. Questions: <a href="mailto:''' + EMAIL + '">' + EMAIL + '</a>. Operator details are also available in the <a href="/imprint/">Imprint</a>.</p></main>'
-    return shell(game, 'Privacy Policy', body)
+    return shell({**game, 'name': name}, 'Privacy Policy', body)
 
 
 def terms(game):

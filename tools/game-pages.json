@@ -69,6 +69,7 @@
   },
   {
     "slug": "numibop",
+    "android_privacy_date": "12 December 2026",
     "name": "Numibop",
     "package": "com.lvsmsmch.mergeshot",
     "kind": "Number merge arcade",
@@ -101,6 +102,7 @@
   },
   {
     "slug": "slabloom",
+    "android_privacy_date": "12 December 2026",
     "name": "Slabloom",
     "package": "com.lvsmsmch.skyline",
     "kind": "One-tap tower stacker",
@@ -133,6 +135,7 @@
   },
   {
     "slug": "tintibop",
+    "android_privacy_date": "12 December 2026",
     "name": "Tintibop",
     "package": "com.lvsmsmch.oddone",
     "kind": "Colour spotting game",
@@ -165,6 +168,7 @@
   },
   {
     "slug": "signal-encore",
+    "android_privacy_date": "12 December 2026",
     "name": "Signal Encore",
     "package": "com.lvsmsmch.echo",
     "kind": "Light and sound memory game",
@@ -215,6 +219,7 @@
   },
   {
     "slug": "ten-please",
+    "android_privacy_date": "12 December 2026",
     "name": "Ten, Please!",
     "package": "com.lvsmsmch.maketen",
     "kind": "Two-minute number puzzle",
@@ -265,6 +270,7 @@
   },
   {
     "slug": "irovella",
+    "android_privacy_date": "12 December 2026",
     "name": "Irovella",
     "package": "com.lvsmsmch.hue",
     "kind": "Colour gradient puzzle",
@@ -315,6 +321,8 @@
   },
   {
     "slug": "red-block-dispatch",
+    "android_privacy_date": "12 December 2026",
+    "coin_purchases": true,
     "name": "Red Block Dispatch",
     "package": "com.lvsmsmch.slideout",
     "kind": "Sliding block escape puzzle",
@@ -365,6 +373,8 @@
   },
   {
     "slug": "trace-assembly",
+    "android_privacy_date": "12 December 2026",
+    "privacy_name": "Dot Doodle Trail",
     "name": "Trace Assembly",
     "package": "com.lvsmsmch.oneline",
     "kind": "One-stroke logic puzzle",
