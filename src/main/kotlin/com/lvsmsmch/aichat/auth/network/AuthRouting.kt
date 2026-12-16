@@ -203,7 +203,9 @@ fun Route.configureAuthRouting(
                 return@post
             }
 
-            val active = when (val check = purchaseVerifier.verify(purchaseToken)) {
+            val check = purchaseVerifier.verify(purchaseToken)
+            val lastCheckFailed = check is com.lvsmsmch.aichat.billing.PurchaseCheck.Error
+            val active = when (check) {
                 com.lvsmsmch.aichat.billing.PurchaseCheck.Active -> true
                 com.lvsmsmch.aichat.billing.PurchaseCheck.Inactive -> false
                 // Ключа для проверки нет (сломался или пропал из env): НЕ верим
@@ -242,6 +244,11 @@ fun Route.configureAuthRouting(
                 active = active,
             )
             userRepository.updateSubscriptionStatus(userDbo.id, active)
+
+            // Google не ответил: токен сохранён, но клиенту говорим «повтори».
+            // Раньше тут был успех, клиент переставал слать отчёт, и человек
+            // после оплаты ждал премиум до фоновой сверки — до шести часов
+            if (!active && lastCheckFailed) throw com.lvsmsmch.aichat.utils.PurchaseCheckUnavailableException()
 
             call.respondSuccess()
         }

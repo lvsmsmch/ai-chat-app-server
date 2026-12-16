@@ -217,3 +217,11 @@ class InternalServerErrorException(
     errorCode = "unknown",
     errorMessage = errorMessage
 )
+/** Google Play не ответил на проверку покупки: клиент повторит отчёт. */
+class PurchaseCheckUnavailableException(
+    errorMessage: String = "Purchase verification is temporarily unavailable"
+) : ApiException(
+    httpStatus = HttpStatusCode.ServiceUnavailable,
+    errorCode = "purchase_check_unavailable",
+    errorMessage = errorMessage
+)

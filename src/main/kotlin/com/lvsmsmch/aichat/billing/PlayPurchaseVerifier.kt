@@ -7,6 +7,7 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.FileInputStream
@@ -94,14 +95,27 @@ class PlayPurchaseVerifier(private val client: HttpClient) {
             return PurchaseCheck.Error("Play answered ${answer.status}")
         }
 
-        val state = runCatching {
-            Json.parseToJsonElement(answer.bodyAsText())
-                .jsonObject["subscriptionState"]?.jsonPrimitive?.content
+        val body = runCatching { Json.parseToJsonElement(answer.bodyAsText()).jsonObject }.getOrNull()
+        val state = body?.get("subscriptionState")?.jsonPrimitive?.content
+        // Конец оплаченного периода — самый поздний expiryTime среди позиций
+        val paidUntil = runCatching {
+            body?.get("lineItems")?.jsonArray?.mapNotNull { item ->
+                item.jsonObject["expiryTime"]?.jsonPrimitive?.content?.let { java.time.Instant.parse(it) }
+            }?.maxOrNull()
         }.getOrNull()
+        val stillPaid = paidUntil == null || paidUntil.isAfter(java.time.Instant.now())
 
         // Грейс-период — это просроченный платёж, но доступ Google сохраняет,
-        // поэтому забирать премиум раньше самого Google не будем
-        return if (state == "SUBSCRIPTION_STATE_ACTIVE" || state == "SUBSCRIPTION_STATE_IN_GRACE_PERIOD") {
+        // поэтому забирать премиум раньше самого Google не будем.
+        // CANCELED — человек выключил автопродление, но оплаченный период ещё
+        // идёт: по Google доступ сохраняется до expiryTime. Раньше этот статус
+        // считался неактивным, и сверка забирала премиум в течение 6 часов
+        // после отмены, хотя месяц или год уже оплачен
+        return if (
+            state == "SUBSCRIPTION_STATE_ACTIVE" ||
+            state == "SUBSCRIPTION_STATE_IN_GRACE_PERIOD" ||
+            (state == "SUBSCRIPTION_STATE_CANCELED" && stillPaid)
+        ) {
             PurchaseCheck.Active
         } else {
             logger.info("Subscription token is not active: $state")

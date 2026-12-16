@@ -155,7 +155,9 @@ class BackgroundJobs(
                 subscriptionRepository = subscriptionRepository,
                 userRepository = userRepository,
                 purchaseVerifier = purchaseVerifier,
-                intervalHours = 6,
+                // Раз в час: неподтверждённая из-за сбоя Google покупка
+                // включается быстрее. Подписок мало, Google это не нагружает
+                intervalHours = 1,
             ),
             configureWinbackPushUpdater(
                 databaseScope = scope,
