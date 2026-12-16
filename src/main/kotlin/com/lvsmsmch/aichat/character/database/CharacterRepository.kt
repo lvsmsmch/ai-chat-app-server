@@ -9,6 +9,8 @@ import com.lvsmsmch.aichat.db.from
 import com.lvsmsmch.aichat.db.toCharacterDbo
 import com.lvsmsmch.aichat.utils.DbSession
 import com.lvsmsmch.aichat.utils.UtcTimestamp
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.jetbrains.exposed.sql.Column
 import org.jetbrains.exposed.sql.Case
 import org.jetbrains.exposed.sql.Op
@@ -29,6 +31,9 @@ import org.jetbrains.exposed.sql.or
 import org.jetbrains.exposed.sql.selectAll
 import org.jetbrains.exposed.sql.statements.UpdateStatement
 import org.jetbrains.exposed.sql.update
+
+/** Сколько держится общий список публичных персонажей (см. getAllPublicCharacters). */
+private const val PUBLIC_CACHE_MS = 30_000L
 
 class CharacterRepository {
 
@@ -256,11 +261,35 @@ class CharacterRepository {
                 .map { it.toCharacterDbo() }
         }
 
-    suspend fun getAllPublicCharacters(): List<CharacterDbo> = dbQuery {
-        table.selectAll()
-            .where { table.visibility eq CharacterVisibility.PUBLIC.code }
-            .map { it.toCharacterDbo() }
+    /**
+     * Все публичные персонажи — с переводами на два десятка языков, тяжёлый список.
+     *
+     * 16.12: при старте сервера десяток фоновых задач грузили его одновременно,
+     * каждая свою копию, и куча в 768 МБ кончалась (OOM 12.12 и 16.12). Задача,
+     * поймавшая OOM, умирала молча — так встал пересчёт подборок главной.
+     * Теперь загрузка одна: параллельные вызовы ждут её и получают тот же
+     * список, и ещё [PUBLIC_CACHE_MS] после неё отдаётся он же. Список
+     * неизменяемый, делить его между задачами безопасно; все задачи ходят
+     * сюда раз в 20+ минут, так что полминуты задержки их не задевают.
+     */
+    suspend fun getAllPublicCharacters(): List<CharacterDbo> {
+        freshPublic()?.let { return it }
+        return publicLoadMutex.withLock {
+            freshPublic() ?: dbQuery {
+                table.selectAll()
+                    .where { table.visibility eq CharacterVisibility.PUBLIC.code }
+                    .map { it.toCharacterDbo() }
+            }.also { publicCache = System.currentTimeMillis() to it }
+        }
     }
+
+    private val publicLoadMutex = Mutex()
+
+    @Volatile
+    private var publicCache: Pair<Long, List<CharacterDbo>>? = null
+
+    private fun freshPublic(): List<CharacterDbo>? =
+        publicCache?.takeIf { System.currentTimeMillis() - it.first < PUBLIC_CACHE_MS }?.second
 
     /** Записывает перевод персонажа на один язык (остальные не трогает). */
     suspend fun updateTranslation(characterId: String, lang: String, t: CharacterTranslationDbo) {

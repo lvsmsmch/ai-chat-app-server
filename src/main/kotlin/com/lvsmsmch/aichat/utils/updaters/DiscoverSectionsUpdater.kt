@@ -101,7 +101,9 @@ fun configureDiscoverSectionsUpdater(
             } catch (e: CancellationException) {
                 logger.debug("Discover sections updater cancelled")
                 break
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
+                // Throwable, а не Exception: 16.12 OutOfMemoryError при старте
+                // убил этот цикл молча, и главная не пересчитывалась до рестарта
                 logger.error("Discover sections updater error: ${e.message}", e)
                 delay(TimeUnit.MINUTES.toMillis(10))
             }
