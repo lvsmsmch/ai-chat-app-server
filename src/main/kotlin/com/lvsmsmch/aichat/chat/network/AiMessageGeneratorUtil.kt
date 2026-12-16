@@ -583,8 +583,15 @@ object AiMessageGeneratorUtil {
             val errorBody = response.bodyAsText()
             logger.error("API error: ${response.status}, body: $errorBody")
             // xAI на цензуру отвечает 403 permission-denied с SAFETY_CHECK_*
-            // («Content violates usage guidelines») — это блок фильтра, не сбой сети
-            if (errorBody.contains("SAFETY_CHECK", ignoreCase = true) ||
+            // («Content violates usage guidelines») — это блок фильтра, не сбой сети.
+            // 16.12: теперь отказ бывает и без этих слов — 403 {"code":"permission-denied",
+            // "error":"I'm sorry, I can't help with that request."}. Он считался сбоем:
+            // юзер жал «повторить», и каждый повтор снова шёл в xAI, а xAI берёт за
+            // отклонённый запрос ~$0,05 (22 таких 16.12 ≈ $1,1). Цензура же попадает
+            // в чёрный список и повторно в API не ходит
+            if ((response.status == HttpStatusCode.Forbidden &&
+                    errorBody.contains("permission-denied", ignoreCase = true)) ||
+                errorBody.contains("SAFETY_CHECK", ignoreCase = true) ||
                 errorBody.contains("usage guidelines", ignoreCase = true) ||
                 errorBody.contains("content_policy", ignoreCase = true) ||
                 errorBody.contains("content policy", ignoreCase = true)
