@@ -375,6 +375,8 @@ class UserRepository {
         val id: String,
         val fcmToken: String,
         val uiLanguage: String,
+        /** Язык, на котором отвечают персонажи: на нём же пишется реплика-напоминание. */
+        val characterLanguage: String?,
         val lastActiveAt: String,
         val stage: Int,
         val lastReengagePushAt: String?,
@@ -396,6 +398,7 @@ class UserRepository {
                     id = it[Tables.Users.id],
                     fcmToken = it[Tables.Users.fcmToken]!!,
                     uiLanguage = it[Tables.Users.uiLanguage],
+                    characterLanguage = it[Tables.Users.characterLanguage],
                     lastActiveAt = it[Tables.Users.lastActiveAt],
                     stage = it[Tables.Users.reengagePushStage],
                     lastReengagePushAt = it[Tables.Users.lastReengagePushAt],
@@ -406,7 +409,18 @@ class UserRepository {
     }
 
     /** Последний живой чат один на один: с кем он и как его открыть. */
-    class LastDirectChat(val chatId: String, val characterId: String, val characterName: String, val picUrl: String?)
+    /**
+     * [chatId] — серверный id (им пишутся сообщения), [chatClientId] — id, по
+     * которому чат открывает клиент: в пуш уходит он. До 16.12 в пуш шёл
+     * серверный id, и тап по напоминанию открывал несуществующий чат.
+     */
+    class LastDirectChat(
+        val chatId: String,
+        val chatClientId: String,
+        val characterId: String,
+        val characterName: String,
+        val picUrl: String?,
+    )
 
     suspend fun findLastDirectChat(userId: String): LastDirectChat? = dbQuery {
         val chat = Tables.Chats.selectAll()
@@ -426,6 +440,7 @@ class UserRepository {
             .firstOrNull() ?: return@dbQuery null
         LastDirectChat(
             chatId = chat[Tables.Chats.id],
+            chatClientId = chat[Tables.Chats.clientId],
             characterId = characterId,
             characterName = character[Tables.Characters.name],
             picUrl = character[Tables.Characters.picUrlThumbnail] ?: character[Tables.Characters.picUrl],

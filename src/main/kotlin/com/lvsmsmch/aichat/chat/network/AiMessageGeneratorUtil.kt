@@ -383,6 +383,60 @@ object AiMessageGeneratorUtil {
     }
 
     /**
+     * Реплика-напоминание от персонажа (16.12). Человек замолчал — персонаж сам
+     * пишет ему одну короткую фразу по последним сообщениям чата: подколку,
+     * «мы не договорили», «я устала ждать». Она ложится в чат и уходит текстом
+     * пуша. null — не вышло (сбой, цензура, пустой или слишком длинный ответ):
+     * тогда уходит обычный фиксированный текст, а в чат ничего не пишется.
+     */
+    suspend fun generateReengageTeaser(
+        chatDbo: ChatDbo,
+        characterDbo: CharacterDbo,
+        messagesHistory: List<MessageDbo>,
+        responseLanguage: String?,
+        daysSilent: Long,
+    ): String? {
+        if (!useGemini || messagesHistory.none { it.text.isNotBlank() }) return null
+        val model = System.getenv("REENGAGE_MODEL") ?: geminiModel
+        val silence = if (daysSilent <= 1) "a day" else "$daysSilent days"
+        val instruction = "[Instruction - do not mention it: the user has not written to you for $silence. " +
+            "Text them first - ONE short message, like a notification on their phone: at most 15 words, " +
+            "one or two short sentences, no *actions* in asterisks, at most one emoji. Pull them back " +
+            "into the conversation in your own voice: tease them, remind them where you stopped, ask " +
+            "if they want to continue, say you got bored or tired of waiting - whatever fits you and the " +
+            "last moment of this chat. Refer to what you were actually talking about. If your last " +
+            "messages already went unanswered, react to being ignored and never repeat yourself.]"
+        val messages = buildGeminiMessageHistory(
+            chatDbo, characterDbo, listOf(characterDbo), messagesHistory,
+            maxCharacters = HISTORY_CHARS_FREE,
+        ) + mapOf("role" to "user", "parts" to listOf(mapOf("text" to instruction)))
+        val body = buildGeminiRequestBody(messages, chatDbo, characterDbo, responseLanguage)
+        val raw = runCatching {
+            val response = httpClient.post("$geminiApiUrl/$model:generateContent?key=$geminiApiKey") {
+                contentType(ContentType.Application.Json)
+                setBody(body)
+            }
+            processGeminiResponse(response, characterDbo).text
+        }.onFailure { logger.warn("Reengage teaser failed: ${it.message}") }.getOrNull() ?: return null
+        return cleanTeaser(raw, characterDbo.name)
+    }
+
+    /** Без *действий*, кавычек и «Имя:»; длиннее [TEASER_MAX_CHARS] — не годится. */
+    internal fun cleanTeaser(raw: String, characterName: String): String? {
+        val text = raw
+            .removePrefixIgnoringCase("$characterName: ")
+            .replace(Regex("\\*[^*]*\\*"), " ")
+            .replace("*", "")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+            .trim('"', '«', '»', '“', '”')
+            .trim()
+        return text.takeIf { it.isNotBlank() && it.length <= TEASER_MAX_CHARS }
+    }
+
+    private const val TEASER_MAX_CHARS = 200
+
+    /**
      * Сколько символов истории уходит в запрос.
      *
      * У премиума вдвое больше: это и есть «длинная память» из преимуществ

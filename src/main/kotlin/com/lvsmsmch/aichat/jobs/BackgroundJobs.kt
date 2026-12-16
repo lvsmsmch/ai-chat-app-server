@@ -164,6 +164,13 @@ class BackgroundJobs(
             configureReengagePushUpdater(
                 databaseScope = scope,
                 userRepository = userRepository,
+                teaser = com.lvsmsmch.aichat.utils.updaters.ReengageTeaser(
+                    characterRepository = characterRepository,
+                    chatRepository = chatRepository,
+                    messageRepository = messageRepository,
+                    idGenerator = idGenerator,
+                    transactionHelper = com.lvsmsmch.aichat.utils.TransactionHelper(),
+                ),
             ),
             fillDefaultSuggestions(
                 databaseScope = scope,
