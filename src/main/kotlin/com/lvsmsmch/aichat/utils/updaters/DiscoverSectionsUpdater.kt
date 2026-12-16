@@ -45,16 +45,25 @@ fun configureDiscoverSectionsUpdater(
                 val all = characterRepository.getAllPublicCharacters()
                 val scores = balancedCharacterPopularity()
                 val day = java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString()
-                val popularPool = all.sortedByDescending { character ->
-                    val prior = com.lvsmsmch.aichat.analytics.BalancedPopularity.prior("$day:${character.id}")
-                    prior + 0.15 * (scores[character.id] ?: 0.0)
-                }
-                val trendingPool = all.sortedByDescending { character ->
-                    val prior = com.lvsmsmch.aichat.analytics.BalancedPopularity.prior("trend:$day:${character.id}")
-                    prior + 0.15 * (scores[character.id] ?: 0.0)
-                }
+                // 16.12: порядок — по настоящей активности, случайность только
+                // тасует близких; новички вкраплены, а не стоят стеной (см. DiscoverRanking)
+                val ranking = DiscoverRanking(all, scores, day)
+                val newcomers = ranking.newcomers(all)
+                val popularPool = all.sortedByDescending(ranking::popularKey)
+                val trendingPool = DiscoverRanking.sprinkle(
+                    all.sortedByDescending(ranking::trendingKey), newcomers,
+                    startAt = NEWCOMER_START, every = NEWCOMER_EVERY,
+                )
                 val mixedPool = interleave(trendingPool, popularPool)
-                val byCategory = popularPool.groupBy { it.category }
+                val newcomersByCategory = newcomers.groupBy { it.category }
+                val byCategory = all.sortedByDescending(ranking::categoryKey)
+                    .groupBy { it.category }
+                    .mapValues { (category, pool) ->
+                        DiscoverRanking.sprinkle(
+                            pool, newcomersByCategory[category].orEmpty(),
+                            startAt = NEWCOMER_START, every = NEWCOMER_EVERY,
+                        )
+                    }
 
                 // personalized = есть настоящие рекомендации; иначе секцию For you
                 // не отдаём вовсе — она появится, когда наберётся история чатов
@@ -114,6 +123,9 @@ private const val ALL_SECTION_SIZE = 20
 private const val ALL_SECTION_HEAD = 5
 private const val POPULAR_RANDOM_POOL = 40
 private const val MIN_CATEGORY_CHARACTERS = 3
+/** Первый новичок в ленте — на 6-м месте, дальше каждый 6-й (16.12). */
+private const val NEWCOMER_START = 5
+private const val NEWCOMER_EVERY = 6
 
 /** Полные списки вкладок: первые HEAD_SIZE не пересекаются между тремя. */
 private fun buildMainLists(

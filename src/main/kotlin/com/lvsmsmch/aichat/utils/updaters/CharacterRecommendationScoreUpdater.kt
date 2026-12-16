@@ -41,7 +41,9 @@ fun configureCharacterRecommendationScoreUpdater(
                 break
             } catch (e: Exception) {
                 logger.error("Error during recommendation score calculation: ${e.message}", e)
-                cancel()
+                // 16.12: раньше тут был cancel() — одна ошибка БД останавливала
+                // пересчёт до перезапуска сервера
+                delay(TimeUnit.MINUTES.toMillis(15))
             }
         }
     }
