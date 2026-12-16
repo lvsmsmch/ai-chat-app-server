@@ -621,6 +621,215 @@
    "setting": "transit",
    "description": "Neon-lit metro platform. Fits commuters, streetwise, near-future characters.",
    "prompt": "(перенесено из более раннего набора: 48_metro.webp)"
+  },
+  {
+   "id": "71",
+   "title": "Gothic hall",
+   "style": "fantasy",
+   "group": "dark",
+   "time": "day",
+   "setting": "castle",
+   "description": "Sunlit gothic cathedral hall with stained glass. Fits knights, priests, vampires, dark fantasy and gothic characters.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Painterly fantasy illustration, dramatic yet well lit, rich detail, the main architecture pushed to one side of the frame. Scene: a gothic cathedral hall in the daytime, seen from beside a massive stone pillar close on the left, tall pointed arches receding to the right, sunlight streaming through stained-glass windows made of abstract coloured glass, patches of coloured light on the stone floor, a few candles on iron stands, day light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "72",
+   "title": "Dungeon",
+   "style": "fantasy",
+   "group": "dark",
+   "time": "day",
+   "setting": "castle",
+   "description": "Torch-lit stone dungeon with iron bars. Fits prisoners, wardens, villains, dark fantasy and captive scenarios.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Painterly fantasy illustration, dramatic yet well lit, rich detail, the main architecture pushed to one side of the frame. Scene: a stone dungeon lit by warm torches, iron bars close on one side, a shaft of daylight falling from a high barred window, worn steps and hanging chains, a heavy wooden door half open, day light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "73",
+   "title": "Throne room",
+   "style": "fantasy",
+   "group": "dark",
+   "time": "day",
+   "setting": "castle",
+   "description": "Royal throne room in daylight with banners. Fits kings, queens, princes, nobles and court intrigue.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Painterly fantasy illustration, dramatic yet well lit, rich detail, the main architecture pushed to one side of the frame. Scene: a royal throne room in bright daylight, a high-backed throne on a dais off to one side, long coloured banners, sunlight pouring through tall narrow windows across a polished floor, day light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "74",
+   "title": "Battlefield at sunset",
+   "style": "fantasy",
+   "group": "dark",
+   "time": "evening",
+   "setting": "nature",
+   "description": "Battlefield at golden sunset with torn banners. Fits warriors, generals, knights and war stories.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Painterly fantasy illustration, dramatic yet well lit, rich detail, the main architecture pushed to one side of the frame. Scene: a battlefield after the battle under a golden sunset, torn banners on spears close on one side, thin smoke drifting over a grassy field, broken shields, a castle on a hill far away, warm evening light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "75",
+   "title": "Ruined city",
+   "style": "real",
+   "group": "dark",
+   "time": "day",
+   "setting": "city",
+   "description": "Overgrown ruined city on a sunny day. Fits survivors, post-apocalyptic and zombie scenarios.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: a post-apocalyptic city street on a bright sunny day, blue sky, grass and vines growing over rusted cars and cracked asphalt, crumbling facades with trees growing out of them, day light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "76",
+   "title": "Detective office",
+   "style": "real",
+   "group": "dark",
+   "time": "evening",
+   "setting": "work",
+   "description": "Noir detective office on a rainy evening. Fits detectives, mafia, crime and mystery characters.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: a noir detective's office in the evening, rain on the window, warm light from a desk lamp, scattered files, a cup of coffee and a fedora on the desk, venetian blinds, city lights outside, evening light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "77",
+   "title": "Secret lab",
+   "style": "real",
+   "group": "dark",
+   "time": "day",
+   "setting": "work",
+   "description": "Secret underground laboratory. Fits scientists, hackers, villains and spies.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: a secret laboratory in a converted underground bunker, brightly lit by white work lights, seen from beside a workbench close on the left with tools, wires and a monitor showing abstract graphs without text, shelves with glowing flasks further right, completely empty room with nobody in it, no silhouettes, day light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "78",
+   "title": "Pirate ship deck",
+   "style": "fantasy",
+   "group": "fantasy",
+   "time": "evening",
+   "setting": "ship",
+   "description": "Deck of a pirate ship on the open sea. Fits pirates, sailors, captains and sea adventures.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Painterly fantasy illustration, warm detailed rendering. Scene: the deck of a wooden pirate sailing ship on the open sea, ropes and rigging, a mast and furled sails close on one side, rolling waves under a warm sky, evening light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "79",
+   "title": "Desert highway",
+   "style": "real",
+   "group": "real",
+   "time": "evening",
+   "setting": "street",
+   "description": "Empty desert highway at golden hour. Fits cowboys, bikers, road trips and outlaws.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: an empty desert highway at golden hour, a lonely roadside gas station with a blank sign, mesas on the horizon, long shadows, evening light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "80",
+   "title": "Evening drive",
+   "style": "real",
+   "group": "real",
+   "time": "evening",
+   "setting": "transit",
+   "description": "Night drive in the rain, inside a car. Fits drivers, dates, mafia, late-night talks.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: the inside of a car at blue hour seen from the passenger seat, raindrops on the windshield, a city street with warm shop lights and a pink and orange dusk sky ahead, the dashboard soft and out of focus, evening light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "81",
+   "title": "Starship bridge",
+   "style": "cyber",
+   "group": "scifi",
+   "time": "night",
+   "setting": "ship",
+   "description": "Starship bridge facing deep space. Fits captains, pilots, aliens and space opera.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Science fiction concept art, clean and cinematic, soft practical lighting, no neon signs. Scene: the bridge of a starship, control consoles with soft lights and no text, a huge window onto deep space with distant stars and a nebula, calm interior lighting, night.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "82",
+   "title": "Orbital lounge",
+   "style": "cyber",
+   "group": "scifi",
+   "time": "day",
+   "setting": "sky",
+   "description": "Space station lounge with a planet in the window. Fits astronauts, scientists, aliens and calm sci-fi.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Science fiction concept art, clean and cinematic, soft practical lighting, no neon signs. Scene: a quiet lounge on a space station, a large round window with a blue planet filling half of it, a soft white interior, a couch and plants close on one side, day light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "83",
+   "title": "Starry sky",
+   "style": "real",
+   "group": "nature",
+   "time": "night",
+   "setting": "sky",
+   "description": "Mountain meadow under a starry sky. Fits romance, dreamers, campers and quiet night talks.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: a mountain meadow under a clear night sky full of stars and the milky way, dark silhouettes of pines on one side, a faint glow on the horizon, night.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "84",
+   "title": "Mountain lake",
+   "style": "real",
+   "group": "nature",
+   "time": "morning",
+   "setting": "nature",
+   "description": "Alpine lake in morning mist. Fits travellers, hikers, calm and gentle characters.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: a calm alpine lake in the early morning, mist over the water, snowy peaks reflected in it, pines and rocks close on one side, morning light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "85",
+   "title": "Misty forest",
+   "style": "real",
+   "group": "nature",
+   "time": "morning",
+   "setting": "forest",
+   "description": "Misty old forest in the morning. Fits elves, rangers, witches, mysterious and nature characters.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: a misty old forest, tall trunks fading into fog, ferns and moss close on one side, soft rays of light through the trees, morning light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "86",
+   "title": "Sunny beach",
+   "style": "real",
+   "group": "nature",
+   "time": "day",
+   "setting": "beach",
+   "description": "Sunny tropical beach. Fits vacation, summer romance, surfers and lifeguards.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: a sunny tropical beach at midday, turquoise water, white sand, a palm leaning in from one side, gentle waves, day light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "87",
+   "title": "Gym",
+   "style": "real",
+   "group": "real",
+   "time": "evening",
+   "setting": "work",
+   "description": "Empty gym in the evening. Fits athletes, trainers, fighters and sporty characters.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: an empty gym, a rack of dumbbells and a bench close on one side, rubber floor, large windows with city lights outside, evening light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "88",
+   "title": "Hospital room",
+   "style": "real",
+   "group": "real",
+   "time": "day",
+   "setting": "room",
+   "description": "Bright hospital room. Fits doctors, nurses, patients and medical drama.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: a bright hospital room on a sunny afternoon, a bed with white sheets, a monitor with a soft glow and no readable numbers, a curtain close on one side, a big window with trees and the city outside, day light.",
+   "model": "grok-imagine-image"
+  },
+  {
+   "id": "89",
+   "title": "Office at sunset",
+   "style": "real",
+   "group": "real",
+   "time": "evening",
+   "setting": "work",
+   "description": "Skyscraper office at sunset. Fits bosses, coworkers, CEOs and office romance.",
+   "prompt": "Vertical background art. A corner of the place seen from where a person would sit or stand, the view turned slightly to one side: asymmetric, natural, off-centre composition, no symmetry and no corridor vanishing point in the middle of the frame. Empty of people. Something close on one side of the frame, the rest of the scene falling away into soft depth; nothing large blocking the bottom of the frame. Cinematic natural light, deep colour, no text, no signature, no watermark, no artist mark. Photographic, natural light, shallow depth of field, subtle film grain. Scene: an empty open-plan office high in a skyscraper flooded with bright warm sunset light, long golden rays across the desks with closed laptops, plants, a window wall with the glowing city and a clear orange sky, evening light.",
+   "model": "grok-imagine-image"
   }
  ]
 }
