@@ -165,22 +165,10 @@ object AiImageGeneratorUtil {
         } else null
         val characterRefFile = lastGenFile ?: characterAvatarFile
 
-        // Когда пользователь физически участвует в сцене, его собственная ава —
-        // единственный надёжный источник внешности. Seedream и Grok умеют несколько
-        // references: персонаж и пользователь больше не конкурируют за один слот.
-        // 16.12: аватарка юзера уходит образцом, только если на ней человек.
-        // У юзера с котом на аватарке модель честно рисовала «юзера» котом
-        val userRefFile = listOfNotNull(
-            ownerDbo?.profilePictureUrl,
-            ownerDbo?.profilePictureUrlThumbnail,
-        ).firstNotNullOfOrNull(ImageServer::localFileForUrl)
-            ?.takeIf { it.absolutePath != characterRefFile?.absolutePath }
-            ?.takeIf { isHumanReference(it) }
-        val refFiles = listOfNotNull(characterRefFile, userRefFile)
-            .distinctBy { it.absolutePath }
-        val userDisplayName = ownerDbo?.name?.takeIf { it.isNotBlank() }
-            ?: ownerDbo?.username?.takeIf { it.isNotBlank() }
-            ?: "the user"
+        // 16.12 (решение владельца): в кадре только персонаж. Аватарка юзера
+        // образцом не уходит — с котом на аватарке модель рисовала «юзера» котом,
+        // да и второй человек в кадре не нужен
+        val refFiles = listOfNotNull(characterRefFile)
 
         val prompt = buildString {
             append("Create a single vivid illustration of the character ")
@@ -194,10 +182,9 @@ object AiImageGeneratorUtil {
             when {
                 lastGenFile != null -> append(
                     "\nReference image 1 is the previous scene of this chat. Keep the SAME " +
-                        "design of ${characterDbo.name} and the same art style. Do NOT automatically " +
-                        "keep any other person, animal or creature from that image: an unrelated or visually incorrect " +
-                        "conversation partner must be removed or corrected according to the scene " +
-                        "cast rules below. Staying in the same location is fine if the conversation " +
+                        "design of ${characterDbo.name} and the same art style. Do NOT keep any other " +
+                        "person, animal or creature from that image: only ${characterDbo.name} stays, " +
+                        "see the cast rules below. Staying in the same location is fine if the conversation " +
                         "continues there, but render a completely new shot: a clearly DIFFERENT " +
                         "camera angle, distance, framing and updated poses. Returning the same or " +
                         "nearly the same composition is a failure."
@@ -210,35 +197,19 @@ object AiImageGeneratorUtil {
                         "and distance, a full composition with a background."
                 )
             }
-            if (userRefFile != null) {
-                val index = if (characterRefFile != null) 2 else 1
-                append(
-                    "\nReference image $index is the authoritative appearance reference for the " +
-                        "conversation user, $userDisplayName. When the user is visible, adapt this " +
-                        "same person to the illustration style; do not replace them with a generic " +
-                        "or unrelated person. Do not copy the reference background or framing. " +
-                        "Never add pets, animals or objects from this reference to the scene."
-                )
-            }
             append(
                 "\nStyle: high quality digital art. Correct anatomy is critical: every person " +
                     "has exactly two arms and two hands, no extra, missing or deformed limbs. " +
                     "No text or captions in the image."
             )
             append(
-                "\nSTRICT SCENE CAST RULES: Always show ${characterDbo.name}. Treat $userDisplayName " +
-                    "as the conversation user, never as a bystander. If the CURRENT scene contains " +
-                    "active direct interaction with the user - for example protecting them, touching, " +
-                    "hugging, carrying, fighting with or against them, standing together in a shared " +
-                    "action, or otherwise physically acting on/with them - show the user in the same " +
-                    "frame next to ${characterDbo.name}. In that case show exactly these two people. " +
-                    "If the conversation identifies the user by a specific name or role (for example " +
-                    "Okarun), that identity belongs to the user: use its recognizable appearance when " +
-                    "there is no user reference, never invent an unrelated generic person. If there is " +
-                    "no active direct interaction, show only ${characterDbo.name} and keep the user " +
-                    "off-camera; merely speaking to or looking toward the user is not enough to add a " +
-                    "second person. Never add extra people, bystanders, crowds or background characters, " +
-                    "and no animals or pets unless the conversation explicitly mentions them."
+                "\nSTRICT SCENE CAST RULES: ${characterDbo.name} is the ONLY person in the image. " +
+                    "The conversation user is never shown - not even partially: no second person, " +
+                    "no extra hands, arms, shoulders or silhouettes of anyone else. When the scene " +
+                    "involves the user (talking, touching, hugging, protecting, fighting), frame it " +
+                    "from the user's point of view: ${characterDbo.name} faces the viewer and acts " +
+                    "toward the camera. Never add other people, bystanders, crowds or background " +
+                    "characters, and no animals or pets unless the conversation explicitly mentions them."
             )
             append(
                 "\nComposition: portrait orientation with a 3:4 aspect ratio. Frame the scene " +
@@ -382,79 +353,6 @@ object AiImageGeneratorUtil {
         val debugInfo = "$imageModel · in $inTok tok · out $outTok tok$costStr"
 
         return bytes to debugInfo
-    }
-
-    /**
-     * Человек ли на аватарке юзера (фото или рисунок). Ответ кэшируется на файл —
-     * проверка идёт один раз на аватарку. Сбой проверки — «да», как было до 16.12:
-     * лучше редкий промах, чем потерять внешность юзера у всех.
-     */
-    private suspend fun isHumanReference(file: File): Boolean {
-        val key = "${file.absolutePath}:${file.lastModified()}"
-        humanRefCache[key]?.let { return it }
-        val answer = runCatching {
-            askVisionYesNo(
-                file.readBytes(),
-                if (file.extension.equals("png", ignoreCase = true)) "image/png" else "image/jpeg",
-                HUMAN_REF_QUESTION,
-            )
-        }.onFailure { logger.warn("User reference check failed: ${it.message}") }.getOrNull()
-        val human = answer ?: true
-        if (answer != null) humanRefCache[key] = human
-        if (!human) logger.info("User reference skipped: not a human (${file.name})")
-        return human
-    }
-
-    private val humanRefCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
-
-    private val HUMAN_REF_QUESTION =
-        "Answer with exactly one word: YES or NO. Does this image show a person or a " +
-            "humanoid character (a photo, drawing or anime; elves and other humanoid fantasy " +
-            "races count) whose face or body is visible? Animals, pets, objects, logos, " +
-            "landscapes and text-only images are NO."
-
-    /** Вопрос «да/нет» дешёвой vision-модели; null — модель не ответила. */
-    private suspend fun askVisionYesNo(imageBytes: ByteArray, mimeType: String, question: String): Boolean? {
-        val qaModel = System.getenv("IMAGE_QA_MODEL") ?: "gemini-3.1-flash-lite"
-        val requestBody = buildJsonObject {
-            putJsonArray("contents") {
-                addJsonObject {
-                    put("role", "user")
-                    putJsonArray("parts") {
-                        addJsonObject { put("text", question) }
-                        addJsonObject {
-                            putJsonObject("inlineData") {
-                                put("mimeType", mimeType)
-                                put("data", Base64.getEncoder().encodeToString(imageBytes))
-                            }
-                        }
-                    }
-                }
-            }
-            putJsonObject("generationConfig") {
-                put("temperature", 0)
-                put("maxOutputTokens", 10)
-            }
-        }
-        val response = httpClient.post("$geminiApiUrl/$qaModel:generateContent?key=$geminiApiKey") {
-            contentType(ContentType.Application.Json)
-            setBody(requestBody)
-        }
-        if (response.status != HttpStatusCode.OK) {
-            logger.error("Vision yes/no check failed: ${response.status}")
-            return null
-        }
-        val answer = Json.parseToJsonElement(response.bodyAsText()).jsonObject["candidates"]?.jsonArray
-            ?.firstOrNull()?.jsonObject
-            ?.get("content")?.jsonObject
-            ?.get("parts")?.jsonArray
-            ?.mapNotNull { it.jsonObject["text"]?.jsonPrimitive?.contentOrNull }
-            ?.joinToString(" ")?.trim()?.uppercase().orEmpty()
-        return when {
-            answer.startsWith("YES") -> true
-            answer.startsWith("NO") -> false
-            else -> null
-        }
     }
 
     /**
