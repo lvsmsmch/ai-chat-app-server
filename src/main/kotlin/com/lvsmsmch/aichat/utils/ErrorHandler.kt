@@ -19,6 +19,13 @@ fun Application.configureErrorHandling() {
             )
         }
 
+        // Клиент закрыл соединение посреди потока (свернул приложение, ушёл
+        // из чата): ответ уже никому не нужен, сообщение сервер дописывает сам.
+        // Раньше это сыпалось в лог как ERROR с полным стектрейсом.
+        exception<io.ktor.util.cio.ChannelWriteException> { call, _ ->
+            logger.debug("Client went away during ${call.request.path()}")
+        }
+
         exception<Throwable> { call, exception ->
             logger.error(
                 "Unhandled exception for ${call.request.path()}: ${exception.message}",

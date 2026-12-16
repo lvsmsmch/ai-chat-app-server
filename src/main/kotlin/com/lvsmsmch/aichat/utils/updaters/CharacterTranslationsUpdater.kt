@@ -27,6 +27,18 @@ import java.util.concurrent.TimeUnit
  * имён по Поливанову в ru — не перезатираются). Новые персонажи и новые языки
  * подхватываются следующим проходом автоматически.
  */
+/** Сколько раз пробовать перевести пару (персонаж, язык), прежде чем отступиться. */
+private const val MAX_TRANSLATION_ATTEMPTS = 3
+
+/**
+ * Неудачные попытки по парам. Ключ включает хэш переводимых полей: правка
+ * персонажа даёт ему новые попытки. Живёт до перезапуска сервера.
+ */
+private val failures = java.util.concurrent.ConcurrentHashMap<String, Int>()
+
+private fun failureKey(c: CharacterDbo, lang: String) =
+    "${c.id}/$lang/${listOf(c.name, c.description, c.prompt, c.initialMessage).hashCode()}"
+
 fun configureCharacterTranslationsUpdater(
     databaseScope: CoroutineScope,
     characterRepository: CharacterRepository,
@@ -44,33 +56,38 @@ fun configureCharacterTranslationsUpdater(
                 val missing = all.flatMap { c ->
                     SUPPORTED_CHARACTER_LANGUAGES
                         .filter { lang -> c.translations[lang] == null }
+                        .filter { lang -> (failures[failureKey(c, lang)] ?: 0) < MAX_TRANSLATION_ATTEMPTS }
                         .map { lang -> c to lang }
                 }
                 if (missing.isNotEmpty()) {
                     logger.info("Translations: ${missing.size} missing (char, lang) pairs, starting")
                     val sem = Semaphore(parallelism)
-                    var ok = 0
-                    var failed = 0
+                    val ok = java.util.concurrent.atomic.AtomicInteger()
+                    val failed = java.util.concurrent.atomic.AtomicInteger()
                     missing.map { (c, lang) ->
                         launch {
                             sem.withPermit {
                                 try {
                                     val t = translateCharacter(c, lang)
                                     characterRepository.updateTranslation(c.id, lang, t)
-                                    ok++
+                                    failures.remove(failureKey(c, lang))
+                                    ok.incrementAndGet()
                                 } catch (e: CancellationException) {
                                     throw e
                                 } catch (e: Exception) {
-                                    // Пропускаем — доедет следующим проходом
-                                    failed++
-                                    if (failed <= 5) {
-                                        logger.error("Translation failed for ${c.id}/$lang: ${e.message}")
+                                    // Пропускаем — доедет следующим проходом. Но не вечно:
+                                    // откровенный текст модель не переводит никогда, и
+                                    // раньше такой персонаж уходил в Gemini каждый час
+                                    val attempts = failures.merge(failureKey(c, lang), 1, Int::plus) ?: 1
+                                    if (failed.incrementAndGet() <= 5 || attempts == MAX_TRANSLATION_ATTEMPTS) {
+                                        val giveUp = if (attempts >= MAX_TRANSLATION_ATTEMPTS) " — giving up until restart or edit" else ""
+                                        logger.error("Translation failed for ${c.id}/$lang (attempt $attempts): ${e.message}$giveUp")
                                     }
                                 }
                             }
                         }
                     }.joinAll()
-                    logger.info("Translations: done, ok=$ok failed=$failed")
+                    logger.info("Translations: done, ok=${ok.get()} failed=${failed.get()}")
                 }
                 delay(TimeUnit.MINUTES.toMillis(updateIntervalMinutes))
             } catch (e: CancellationException) {
