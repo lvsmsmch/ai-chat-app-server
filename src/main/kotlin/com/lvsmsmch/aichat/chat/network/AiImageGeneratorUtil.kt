@@ -168,11 +168,14 @@ object AiImageGeneratorUtil {
         // Когда пользователь физически участвует в сцене, его собственная ава —
         // единственный надёжный источник внешности. Seedream и Grok умеют несколько
         // references: персонаж и пользователь больше не конкурируют за один слот.
+        // 16.12: аватарка юзера уходит образцом, только если на ней человек.
+        // У юзера с котом на аватарке модель честно рисовала «юзера» котом
         val userRefFile = listOfNotNull(
             ownerDbo?.profilePictureUrl,
             ownerDbo?.profilePictureUrlThumbnail,
         ).firstNotNullOfOrNull(ImageServer::localFileForUrl)
             ?.takeIf { it.absolutePath != characterRefFile?.absolutePath }
+            ?.takeIf { isHumanReference(it) }
         val refFiles = listOfNotNull(characterRefFile, userRefFile)
             .distinctBy { it.absolutePath }
         val userDisplayName = ownerDbo?.name?.takeIf { it.isNotBlank() }
@@ -192,7 +195,7 @@ object AiImageGeneratorUtil {
                 lastGenFile != null -> append(
                     "\nReference image 1 is the previous scene of this chat. Keep the SAME " +
                         "design of ${characterDbo.name} and the same art style. Do NOT automatically " +
-                        "keep any other person from that image: an unrelated or visually incorrect " +
+                        "keep any other person, animal or creature from that image: an unrelated or visually incorrect " +
                         "conversation partner must be removed or corrected according to the scene " +
                         "cast rules below. Staying in the same location is fine if the conversation " +
                         "continues there, but render a completely new shot: a clearly DIFFERENT " +
@@ -213,7 +216,8 @@ object AiImageGeneratorUtil {
                     "\nReference image $index is the authoritative appearance reference for the " +
                         "conversation user, $userDisplayName. When the user is visible, adapt this " +
                         "same person to the illustration style; do not replace them with a generic " +
-                        "or unrelated person. Do not copy the reference background or framing."
+                        "or unrelated person. Do not copy the reference background or framing. " +
+                        "Never add pets, animals or objects from this reference to the scene."
                 )
             }
             append(
@@ -233,7 +237,8 @@ object AiImageGeneratorUtil {
                     "there is no user reference, never invent an unrelated generic person. If there is " +
                     "no active direct interaction, show only ${characterDbo.name} and keep the user " +
                     "off-camera; merely speaking to or looking toward the user is not enough to add a " +
-                    "second person. Never add extra people, bystanders, crowds or background characters."
+                    "second person. Never add extra people, bystanders, crowds or background characters, " +
+                    "and no animals or pets unless the conversation explicitly mentions them."
             )
             append(
                 "\nComposition: portrait orientation with a 3:4 aspect ratio. Frame the scene " +
@@ -377,6 +382,79 @@ object AiImageGeneratorUtil {
         val debugInfo = "$imageModel · in $inTok tok · out $outTok tok$costStr"
 
         return bytes to debugInfo
+    }
+
+    /**
+     * Человек ли на аватарке юзера (фото или рисунок). Ответ кэшируется на файл —
+     * проверка идёт один раз на аватарку. Сбой проверки — «да», как было до 16.12:
+     * лучше редкий промах, чем потерять внешность юзера у всех.
+     */
+    private suspend fun isHumanReference(file: File): Boolean {
+        val key = "${file.absolutePath}:${file.lastModified()}"
+        humanRefCache[key]?.let { return it }
+        val answer = runCatching {
+            askVisionYesNo(
+                file.readBytes(),
+                if (file.extension.equals("png", ignoreCase = true)) "image/png" else "image/jpeg",
+                HUMAN_REF_QUESTION,
+            )
+        }.onFailure { logger.warn("User reference check failed: ${it.message}") }.getOrNull()
+        val human = answer ?: true
+        if (answer != null) humanRefCache[key] = human
+        if (!human) logger.info("User reference skipped: not a human (${file.name})")
+        return human
+    }
+
+    private val humanRefCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+
+    private val HUMAN_REF_QUESTION =
+        "Answer with exactly one word: YES or NO. Does this image show a person or a " +
+            "humanoid character (a photo, drawing or anime; elves and other humanoid fantasy " +
+            "races count) whose face or body is visible? Animals, pets, objects, logos, " +
+            "landscapes and text-only images are NO."
+
+    /** Вопрос «да/нет» дешёвой vision-модели; null — модель не ответила. */
+    private suspend fun askVisionYesNo(imageBytes: ByteArray, mimeType: String, question: String): Boolean? {
+        val qaModel = System.getenv("IMAGE_QA_MODEL") ?: "gemini-3.1-flash-lite"
+        val requestBody = buildJsonObject {
+            putJsonArray("contents") {
+                addJsonObject {
+                    put("role", "user")
+                    putJsonArray("parts") {
+                        addJsonObject { put("text", question) }
+                        addJsonObject {
+                            putJsonObject("inlineData") {
+                                put("mimeType", mimeType)
+                                put("data", Base64.getEncoder().encodeToString(imageBytes))
+                            }
+                        }
+                    }
+                }
+            }
+            putJsonObject("generationConfig") {
+                put("temperature", 0)
+                put("maxOutputTokens", 10)
+            }
+        }
+        val response = httpClient.post("$geminiApiUrl/$qaModel:generateContent?key=$geminiApiKey") {
+            contentType(ContentType.Application.Json)
+            setBody(requestBody)
+        }
+        if (response.status != HttpStatusCode.OK) {
+            logger.error("Vision yes/no check failed: ${response.status}")
+            return null
+        }
+        val answer = Json.parseToJsonElement(response.bodyAsText()).jsonObject["candidates"]?.jsonArray
+            ?.firstOrNull()?.jsonObject
+            ?.get("content")?.jsonObject
+            ?.get("parts")?.jsonArray
+            ?.mapNotNull { it.jsonObject["text"]?.jsonPrimitive?.contentOrNull }
+            ?.joinToString(" ")?.trim()?.uppercase().orEmpty()
+        return when {
+            answer.startsWith("YES") -> true
+            answer.startsWith("NO") -> false
+            else -> null
+        }
     }
 
     /**
