@@ -147,7 +147,11 @@ fun UpdateBuilder<*>.from(dbo: UserDbo) = with(Tables.Users) {
 
 // ---- characters ----
 
-fun ResultRow.toCharacterDbo(): CharacterDbo = with(Tables.Characters) {
+/**
+ * @param translationsJson переводы уже вынутые запросом (см.
+ * `CharacterRepository.getByIdsForLang`); тогда колонку целиком не читаем.
+ */
+fun ResultRow.toCharacterDbo(translationsJson: String? = null): CharacterDbo = with(Tables.Characters) {
     CharacterDbo(
         id = this@toCharacterDbo[id],
         createdAt = this@toCharacterDbo[createdAt],
@@ -182,7 +186,7 @@ fun ResultRow.toCharacterDbo(): CharacterDbo = with(Tables.Characters) {
         color = this@toCharacterDbo[color],
         topRank = this@toCharacterDbo[topRank],
         translations = Db.json.decodeFromString(
-            translationsSerializer, this@toCharacterDbo[translations],
+            translationsSerializer, translationsJson ?: this@toCharacterDbo[translations],
         ),
     )
 }

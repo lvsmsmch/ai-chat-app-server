@@ -166,6 +166,23 @@ class CharacterRepository {
         }
     }
 
+    /**
+     * Как [getByIds], но из переводов достаётся только [lang]. Переводы на
+     * двадцать языков — 93 % веса строки: главная (220 персонажей) тянула из
+     * базы и разбирала около 2,5 МБ JSON ради одного языка. Для en и null
+     * переводы не нужны вовсе — `localized` их не смотрит.
+     */
+    suspend fun getByIdsForLang(characterIds: Collection<String>, lang: String?): List<CharacterDbo> {
+        if (characterIds.isEmpty()) return emptyList()
+        val oneLang = OneTranslation(table.translations, lang?.takeIf { it != "en" })
+        val columns = table.columns.filter { it != table.translations } + oneLang
+        return dbQuery {
+            table.select(columns)
+                .where { table.id inList characterIds.toList() }
+                .map { it.toCharacterDbo(translationsJson = it[oneLang]) }
+        }
+    }
+
     private suspend fun getCharactersByIds(characterIds: List<String>): List<CharacterDbo> {
         if (characterIds.isEmpty()) return emptyList()
         val found = dbQuery {
@@ -454,5 +471,30 @@ class CharacterRepository {
     suspend fun deleteCharactersByIds(session: DbSession, characterIds: List<String>) {
         if (characterIds.isEmpty()) return
         dbQuery { table.deleteWhere { table.id inList characterIds } }
+    }
+}
+
+/**
+ * `{"<lang>": {...}}` из колонки переводов, или `{}`, если перевода нет или
+ * язык не нужен. Ключ проверяет сама база, JSON на сервер приходит маленьким.
+ */
+private class OneTranslation(
+    private val column: Column<String>,
+    private val lang: String?,
+) : org.jetbrains.exposed.sql.ExpressionWithColumnType<String>() {
+    override val columnType = org.jetbrains.exposed.sql.TextColumnType()
+
+    override fun toQueryBuilder(queryBuilder: org.jetbrains.exposed.sql.QueryBuilder) = queryBuilder {
+        if (lang == null) {
+            append("'{}'")
+        } else {
+            append("coalesce(jsonb_strip_nulls(jsonb_build_object(")
+            registerArgument(org.jetbrains.exposed.sql.TextColumnType(), lang)
+            append("::text, (")
+            append(column)
+            append(")::jsonb -> ")
+            registerArgument(org.jetbrains.exposed.sql.TextColumnType(), lang)
+            append("::text)), '{}'::jsonb)::text")
+        }
     }
 }

@@ -69,7 +69,7 @@ suspend fun Mapper.charactersDtoByIds(
     blockedAuthorIds: Set<String> = emptySet(),
 ): List<CharacterDto> {
     if (ids.isEmpty()) return emptyList()
-    val dbos = characterRepository.getByIds(ids)
+    val dbos = characterRepository.getByIdsForLang(ids, lang)
         .let { list ->
             if (publicOnly) {
                 list.filter { it.visibility == CharacterVisibility.PUBLIC.code }
