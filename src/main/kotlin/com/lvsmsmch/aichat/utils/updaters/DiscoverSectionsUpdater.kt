@@ -48,22 +48,18 @@ fun configureDiscoverSectionsUpdater(
                 // 16.12: порядок — по настоящей активности, случайность только
                 // тасует близких; новички вкраплены, а не стоят стеной (см. DiscoverRanking)
                 val ranking = DiscoverRanking(all, scores, day)
+                // Новичков вкрапляем не здесь, а в момент сборки ленты — ПОСЛЕ
+                // того, как из пула выкинуты уже показанные выше персонажи.
+                // Иначе (так было до вечера 16.12) сильная голова категории
+                // уходила в Most popular/Trending, и вкрапленные на 5-е, 11-е,
+                // 17-е места новички с нулём сообщений всплывали в самый верх
                 val newcomers = ranking.newcomers(all)
                 val popularPool = all.sortedByDescending(ranking::popularKey)
-                val trendingPool = DiscoverRanking.sprinkle(
-                    all.sortedByDescending(ranking::trendingKey), newcomers,
-                    startAt = NEWCOMER_START, every = NEWCOMER_EVERY,
-                )
+                val trendingPool = all.sortedByDescending(ranking::trendingKey)
                 val mixedPool = interleave(trendingPool, popularPool)
                 val newcomersByCategory = newcomers.groupBy { it.category }
                 val byCategory = all.sortedByDescending(ranking::categoryKey)
                     .groupBy { it.category }
-                    .mapValues { (category, pool) ->
-                        DiscoverRanking.sprinkle(
-                            pool, newcomersByCategory[category].orEmpty(),
-                            startAt = NEWCOMER_START, every = NEWCOMER_EVERY,
-                        )
-                    }
 
                 // personalized = есть настоящие рекомендации; иначе секцию For you
                 // не отдаём вовсе — она появится, когда наберётся история чатов
@@ -71,8 +67,11 @@ fun configureDiscoverSectionsUpdater(
                     personalPool: List<CharacterDbo>,
                     personalized: Boolean,
                 ): List<DiscoverSectionDbo> =
-                    (buildMainLists(personalPool, trendingPool, popularPool) +
-                        buildAllScreen(personalPool, trendingPool, popularPool, byCategory))
+                    (buildMainLists(personalPool, trendingPool, popularPool, newcomers) +
+                        buildAllScreen(
+                            personalPool, trendingPool, popularPool, byCategory,
+                            newcomers, newcomersByCategory,
+                        ))
                         .filterNot { !personalized && it.key.removePrefix(ALL_PREFIX) == KEY_FOR_YOU }
 
                 discoverSectionsRepository.upsert(
@@ -130,18 +129,31 @@ private const val NEWCOMER_START = 5
 private const val NEWCOMER_EVERY = 6
 
 /** Полные списки вкладок: первые HEAD_SIZE не пересекаются между тремя. */
+/** Новички — через [NEWCOMER_EVERY] мест начиная с [NEWCOMER_START]; см. DiscoverRanking.sprinkle. */
+private fun withNewcomers(pool: List<CharacterDbo>, newcomers: List<CharacterDbo>): List<CharacterDbo> =
+    if (newcomers.isEmpty()) pool
+    else DiscoverRanking.sprinkle(pool, newcomers, startAt = NEWCOMER_START, every = NEWCOMER_EVERY)
+
 private fun buildMainLists(
     forYouPool: List<CharacterDbo>,
     trendingPool: List<CharacterDbo>,
     popularPool: List<CharacterDbo>,
+    newcomers: List<CharacterDbo>,
 ): List<DiscoverSectionDbo> {
     val usedHeads = mutableSetOf<String>()
 
-    fun buildOne(key: String, pool: List<CharacterDbo>): DiscoverSectionDbo {
-        val head = pool.asSequence().filter { it.id !in usedHeads }.take(HEAD_SIZE).toList()
+    fun buildOne(
+        key: String,
+        pool: List<CharacterDbo>,
+        extra: List<CharacterDbo> = emptyList(),
+    ): DiscoverSectionDbo {
+        val head = withNewcomers(
+            pool.filter { it.id !in usedHeads },
+            extra.filter { it.id !in usedHeads },
+        ).take(HEAD_SIZE)
         usedHeads += head.map { it.id }
         val inSection = head.map { it.id }.toMutableSet()
-        val tail = pool.asSequence()
+        val tail = withNewcomers(pool, extra).asSequence()
             .filter { inSection.add(it.id) }
             .take(MAIN_LIST_SIZE - head.size)
             .toList()
@@ -151,7 +163,7 @@ private fun buildMainLists(
     // Порядок = приоритет на непересекающиеся головы
     return listOf(
         buildOne(KEY_MOST_POPULAR, popularPool),
-        buildOne(KEY_TRENDING, trendingPool),
+        buildOne(KEY_TRENDING, trendingPool, newcomers),
         buildOne(KEY_FOR_YOU, forYouPool),
     )
 }
@@ -167,14 +179,18 @@ private fun buildAllScreen(
     trendingPool: List<CharacterDbo>,
     popularPool: List<CharacterDbo>,
     byCategory: Map<String, List<CharacterDbo>>,
+    newcomers: List<CharacterDbo>,
+    newcomersByCategory: Map<String, List<CharacterDbo>>,
 ): List<DiscoverSectionDbo> {
     val used = mutableSetOf<String>()
     val heads = mutableSetOf<String>()
 
-    fun pick(pool: List<CharacterDbo>): List<String> {
-        val ids = pool.map { it.id }.distinct()
-        val fresh = ids.filter { it !in used }
-        val repeats = ids.filter { it in used && it !in heads }
+    fun pick(pool: List<CharacterDbo>, extra: List<CharacterDbo> = emptyList()): List<String> {
+        val fresh = withNewcomers(
+            pool.filter { it.id !in used },
+            extra.filter { it.id !in used },
+        ).map { it.id }.distinct()
+        val repeats = pool.map { it.id }.distinct().filter { it in used && it !in heads }
         val picked = (fresh + repeats).take(ALL_SECTION_SIZE)
         used += picked
         heads += picked.take(ALL_SECTION_HEAD)
@@ -187,16 +203,14 @@ private fun buildAllScreen(
         ALL_PREFIX + KEY_MOST_POPULAR,
         pick(popularPool.take(POPULAR_RANDOM_POOL).shuffled(Random.Default)),
     )
-    sections += DiscoverSectionDbo(ALL_PREFIX + KEY_TRENDING, pick(trendingPool))
+    sections += DiscoverSectionDbo(ALL_PREFIX + KEY_TRENDING, pick(trendingPool, newcomers))
     sections += DiscoverSectionDbo(ALL_PREFIX + KEY_FOR_YOU, pick(forYouPool))
 
     // Категории — тоже лентами, новые персонажи вперёд уже показанных
     CharacterCategory.entries.forEach { category ->
         val pool = byCategory[category.code].orEmpty()
         if (pool.size < MIN_CATEGORY_CHARACTERS) return@forEach
-        val ids = pick(
-            pool
-        )
+        val ids = pick(pool, newcomersByCategory[category.code].orEmpty())
         if (ids.isNotEmpty()) sections += DiscoverSectionDbo(ALL_PREFIX + category.code, ids)
     }
     return sections
