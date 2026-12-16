@@ -324,18 +324,15 @@ class CharacterRepository {
     }
 
     /**
-     * Проставляет обложку персонажам, у которых её нет: одна разовая пробежка
-     * на старте. Обложка выводится из id, поэтому повторный запуск ничего не
-     * перетасует, а новые персонажи получают её сразу при создании.
+     * Персонажам без обложки (null) ставит явную пустую строку — «без обоев»
+     * (16.12; раньше подставлялась дефолтная по хэшу id). Идемпотентно.
      */
     suspend fun backfillCovers(): Int = dbQuery {
         val ids = table.select(table.id)
             .where { table.cover.isNull() }
             .map { it[table.id] }
         ids.forEach { id ->
-            table.update({ table.id eq id }) {
-                it[table.cover] = com.lvsmsmch.aichat.character.ChatCovers.defaultFor(id)
-            }
+            table.update({ table.id eq id }) { it[table.cover] = "" }
         }
         ids.size
     }

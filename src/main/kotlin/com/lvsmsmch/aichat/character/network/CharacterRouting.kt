@@ -171,11 +171,11 @@ fun Route.configureCharacterRouting(
                     category = category!!,
                     tags = tagCodes,
                     initialMessage = initialMessage!!,
-                    // Ничего не выбрали — обложка назначается сама, чтобы у чата
-                    // не было пустого фона
+                    // 16.12: пустая обложка — осознанный выбор «без обоев»
+                    // (фоном чата идёт портрет). Своей больше не подставляем
                     cover = coverImages?.originalUrl
                         ?: cover?.takeIf { it.isNotBlank() }
-                        ?: com.lvsmsmch.aichat.character.ChatCovers.defaultFor(characterId),
+                        ?: "",
                 )
 
                 characterService.addCharacter(characterDbo)

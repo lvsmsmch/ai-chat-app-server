@@ -123,8 +123,10 @@ fun Application.module() {
         // Раскидки по хэшу здесь БОЛЬШЕ НЕТ: обложки подобраны персонажам по
         // смыслу, и перетасовка на старте затёрла бы этот подбор. Осталось
         // только доставить дефолтную тем, у кого обложки нет вовсе
+        // 16.12: «без обоев» — законный выбор, дефолтную обложку больше не
+        // доставляем. Старым пустым (null) ставится явная пустая строка
         runCatching { charactersRepo.backfillCovers() }
-            .onSuccess { if (it > 0) logger.info("Chat covers assigned: $it characters") }
+            .onSuccess { if (it > 0) logger.info("Chat covers normalized to none: $it characters") }
             .onFailure { logger.warn("Cover backfill failed: ${it.message}") }
     }
 
