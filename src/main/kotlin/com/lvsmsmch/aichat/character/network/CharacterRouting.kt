@@ -431,6 +431,34 @@ fun Route.configureCharacterRouting(
             )
         }
 
+        /**
+         * Жалоба на портрет, который нарисовал ИИ (правило Google Play об
+         * ИИ-контенте: пожаловаться можно, не выходя из приложения). Портрет
+         * ещё не стал персонажем, поэтому жалоба привязана к картинке: в
+         * entityId — её URL, по нему её видно и после чистки генераций
+         */
+        post("/avatar-generation/{requestId}/report") {
+            val userId = sessionRepository.verifyToken(call).userId
+            val requestId = call.parameters["requestId"].orEmpty()
+            require(requestId.length in 8..100) { "Invalid avatar generation request id" }
+            val request = call.receive<ReportCharacterRequest>()
+            // Жаловаться можно только на свою генерацию: чужой requestId не
+            // должен открывать чужие картинки даже в таблице жалоб
+            val result = avatarGenerationLimitRepository.result(userId, requestId)
+                ?: throw BadRequestException("Generation not found")
+            reportRepository.addReport(
+                ReportDbo(
+                    reportedBy = userId,
+                    entityType = ReportEntity.GeneratedImage.code,
+                    entityId = result.imageUrl ?: requestId,
+                    reason = request.reason,
+                    text = request.text,
+                )
+            )
+            logger.warn("Жалоба на ИИ-портрет от $userId: ${request.reason} ${result.imageUrl ?: requestId}")
+            call.respondSuccess()
+        }
+
         post("/avatar-generation/generate") {
             val userId = sessionRepository.verifyToken(call).userId
             val request = call.receive<GenerateAvatarRequest>()

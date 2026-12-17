@@ -17,7 +17,9 @@ import org.jetbrains.exposed.sql.selectAll
 
 @Serializable
 enum class ReportEntity(val code: String) {
-    User("user"), Character("character"), Review("review"), Message("message"), Comment("comment");
+    User("user"), Character("character"), Review("review"), Message("message"), Comment("comment"),
+    /** Портрет, нарисованный ИИ при создании персонажа (ещё не сохранён в персонаже). */
+    GeneratedImage("generated_image");
 }
 
 @Serializable
